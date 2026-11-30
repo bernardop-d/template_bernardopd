@@ -14,8 +14,8 @@
   <title>Bernardo P.D. | Desenvolvedor Full Stack</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;700;800&family=Fragment+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261101" />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=mono2" />
 </head>
 <body>
 
@@ -26,13 +26,14 @@
 
   <!-- NAVBAR -->
   <header class="nav" id="nav">
-    <a href="#topo" class="nav-brand">Bernardo D.</a>
-    <span class="nav-loc">Diretamente do Rio de Janeiro, Brasil</span>
+    <a href="#topo" class="nav-brand"><span class="nav-mark">[…]</span> Bernardo D.</a>
     <nav class="nav-links" id="navLinks" aria-label="Seções">
       <a href="#topo">Início</a>
       <a href="#sobre">Sobre</a>
-      <a href="#experiencia">Experiência</a>
+      <a href="#destaque">Destaque</a>
       <a href="#projetos">Projetos</a>
+      <a href="#metodo">Método</a>
+      <a href="#experiencia">Experiência</a>
       <a href="#contato">Contato</a>
       <a href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener">Currículo</a>
     </nav>
@@ -43,17 +44,27 @@
 
     <!-- HERO -->
     <section class="hero" id="topo">
-      <figure class="hero-photo">
-        <img src="assets/foto-hero.jpg" alt="Retrato em preto e branco de Bernardo Dutra" width="800" height="940" />
+      <div class="hero-copy">
+        <p class="hero-kicker">[ Dev full stack · Rio de Janeiro ]</p>
+        <h1 class="hero-head">Eu dou <span class="strike">manutenção</span><br />futuro a sistemas<br />legados.<span class="caret" aria-hidden="true"></span></h1>
+        <p class="hero-story">Sou Bernardo, desenvolvedor full stack na Bradesco Seguros. Migro módulos legados de Java EJB para Spring Boot e Angular, um por vez, sem perder um dado no caminho, até o sistema velho virar outro por dentro.</p>
+        <div class="hero-actions">
+          <a class="btn-tag" href="#sobre">Minha história <span aria-hidden="true">→</span></a>
+          <a class="btn-link" href="#contato">Falar comigo</a>
+        </div>
+      </div>
+
+      <figure class="hero-portrait" id="portrait" aria-label="Retrato de Bernardo Dutra em pontilhado preto e branco, se desfazendo em caracteres">
+        <img src="assets/foto-hero.jpg" alt="Retrato de Bernardo Dutra" width="800" height="940" />
+        <canvas class="dither" aria-hidden="true"></canvas>
+        <canvas class="glyphs" aria-hidden="true"></canvas>
       </figure>
-      <h1 class="hero-title">
-        <span class="line"><span>Dev</span></span>
-        <span class="line"><span>Full Stack</span></span>
-      </h1>
-      <p class="hero-sub">
-        Java, Spring Boot e Angular. Hoje modernizando o sistema
-        jurídico da Bradesco Seguros, do legado ao micro-frontend
-      </p>
+
+      <div class="hero-strip">
+        <span>Fig. 01 — o dev, meio compilado</span>
+        <span>De dia: Bradesco Seguros · À noite: agentes de IA</span>
+        <span>ADS · Estácio · 2027</span>
+      </div>
     </section>
 
     <!-- SOBRE -->
@@ -62,8 +73,8 @@
         <h2 class="big reveal">Problema real primeiro.<br />Código depois.</h2>
         <div class="about-text reveal">
           <p>
-            Sou Bernardo Pereira Dutra, desenvolvedor full stack no Rio de Janeiro, com cerca de 2 anos na área de tecnologia.
-            Hoje estou na Bradesco Seguros como estagiário de desenvolvimento full stack, modernizando o sistema jurídico:
+            Sou Bernardo Pereira Dutra, desenvolvedor <em>full stack</em> no Rio de Janeiro, com cerca de 2 anos na área de tecnologia.
+            Hoje estou na <em>Bradesco Seguros</em> como estagiário de desenvolvimento full stack, modernizando o sistema jurídico:
             migro módulos legados em Java EJB para Spring Boot no back-end e Angular no front-end.
           </p>
           <p>
@@ -83,6 +94,124 @@
             <div><dt>IA aplicada</dt><dd>Assistentes de código, engenharia de prompt, agentes</dd></div>
             <div><dt>Idiomas</dt><dd>Português nativo, inglês avançado, espanhol básico</dd></div>
           </dl>
+
+          <!-- Perspective Book (efeito 3D, CSS puro) -->
+          <div class="perspective-book reveal">
+            <div class="perspective-book-inner">
+              <span class="pb-spine"></span>
+              <h3 class="pb-title">Em constante aprendizado.</h3>
+              <svg class="pb-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- PROJETO EM DESTAQUE -->
+    <section class="section" id="destaque">
+      <div class="head">
+        <h2 class="big reveal">Projeto em <em>destaque</em></h2>
+        <p class="head-note reveal">O que eu construo<br />quando ninguém pede.</p>
+      </div>
+
+      <article class="feature reveal">
+        <div class="feature-top">
+          <h3 class="feature-title">Agente executor</h3>
+          <p class="feature-meta">Python · Google ADK · Gemini 2.5 Flash</p>
+        </div>
+        <p class="feature-lead">Um sistema <em>multi-agente</em> que recebe um problema em linguagem natural e o resolve sozinho: um agente pesquisa na web, outro escreve e executa código, e um agente raiz orquestra tudo.</p>
+
+        <div class="feature-grid">
+          <div class="feature-block">
+            <span class="fb-label">O problema</span>
+            <p>Tarefas que exigem pesquisar, escrever código e validar o resultado normalmente precisam de um humano no meio de cada etapa.</p>
+          </div>
+          <div class="feature-block">
+            <span class="fb-label">O que eu fiz</span>
+            <p>Modelei três agentes com responsabilidades separadas e um orquestrador raiz que decide quem age a cada passo, com ferramentas de web e execução de código.</p>
+          </div>
+          <div class="feature-block">
+            <span class="fb-label">O resultado</span>
+            <p>O usuário descreve o objetivo e o sistema entrega a solução de ponta a ponta, sem intervenção manual entre as etapas.</p>
+          </div>
+        </div>
+
+        <div class="feature-foot">
+          <div class="feature-tags"><span>Python</span><span>Google ADK</span><span>Gemini 2.5 Flash</span><span>Multi-agente</span><span>Orquestração</span></div>
+          <a class="feature-cta" href="https://github.com/bernardop-d/agent-executor-codigo" target="_blank" rel="noopener">Ver no GitHub <svg width="20" height="20"><use href="#i-arrow"/></svg></a>
+        </div>
+      </article>
+    </section>
+
+    <!-- OUTROS PROJETOS -->
+    <section class="section" id="projetos">
+      <div class="head">
+        <h2 class="big reveal">Outros <em>projetos</em></h2>
+        <p class="head-note reveal">Automação dá velocidade.<br />Arquitetura dá futuro.</p>
+      </div>
+
+      <ul class="rows" id="projectRows">
+        <li class="reveal">
+          <a class="row" href="https://github.com/bernardop-d/linkedin-job-scraper" target="_blank" rel="noopener">
+            <span class="row-label">Python · FastAPI · Selenium</span>
+            <span class="row-title">Bot de vagas</span>
+            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="row" href="https://github.com/bernardop-d/gestao-loja-java-mysql" target="_blank" rel="noopener">
+            <span class="row-label">Java · Spring Boot 3 · MySQL</span>
+            <span class="row-title">Gestão de loja</span>
+            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="row" href="https://github.com/bernardop-d/Hercules-festas.v3" target="_blank" rel="noopener">
+            <span class="row-label">Python · SQLite · WhatsApp API · freela</span>
+            <span class="row-title">Hércules Festas</span>
+            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="row" href="https://github.com/bernardop-d/blog-tech-IA-main" target="_blank" rel="noopener">
+            <span class="row-label">Python · Jekyll · GitHub Actions</span>
+            <span class="row-title">Blog Tech IA</span>
+            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+        <li class="reveal">
+          <a class="row" href="https://github.com/bernardop-d/codigo-chatbot" target="_blank" rel="noopener">
+            <span class="row-label">Java · POO · Terminal</span>
+            <span class="row-title">Professora Anna</span>
+            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
+          </a>
+        </li>
+      </ul>
+    </section>
+
+    <!-- MÉTODO -->
+    <section class="section" id="metodo">
+      <div class="head">
+        <h2 class="big reveal">Como eu <em>trabalho</em></h2>
+        <p class="head-note reveal">Antes de subir código,<br />eu me pergunto:</p>
+      </div>
+
+      <div class="method">
+        <div class="method-row reveal">
+          <h3 class="method-q">Resolve um problema real?</h3>
+          <p class="method-a">Código bonito que não muda a vida de ninguém é hobby. Começo pela dor, não pela stack.</p>
+        </div>
+        <div class="method-row reveal">
+          <h3 class="method-q">Alguém mantém isso depois de mim?</h3>
+          <p class="method-a">POO, Design Patterns e DRY existem pra isso. Prefiro o óbvio legível ao esperto ilegível.</p>
+        </div>
+        <div class="method-row reveal">
+          <h3 class="method-q">Os dados continuam íntegros?</h3>
+          <p class="method-a">Migrando legado ou escrevendo SQL em produção, o dado certo vale mais que a entrega rápida.</p>
+        </div>
+        <div class="method-row reveal">
+          <h3 class="method-q">Dá pra automatizar?</h3>
+          <p class="method-a">Se a máquina pode fazer, a máquina faz. Já transformei horas de trabalho manual em minutos mais de uma vez.</p>
         </div>
       </div>
     </section>
@@ -156,66 +285,6 @@
       </div>
     </section>
 
-    <!-- PROJETOS -->
-    <section class="section" id="projetos">
-      <div class="head">
-        <h2 class="big reveal">Projetos em<br />destaque</h2>
-        <p class="head-note reveal">Automação dá velocidade.<br />Arquitetura dá futuro.</p>
-      </div>
-
-      <ul class="rows" id="projectRows">
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/agent-executor-codigo" target="_blank" rel="noopener"
-             data-desc="Um agente pesquisa na web, outro escreve e executa código, e um agente raiz orquestra tudo.">
-            <span class="row-label">Python + Google ADK + Gemini 2.5 Flash</span>
-            <span class="row-title">Agente executor</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/linkedin-job-scraper" target="_blank" rel="noopener"
-             data-desc="API REST que varre o LinkedIn, filtra vagas por regime de trabalho e exporta CSV validado com Pydantic.">
-            <span class="row-label">Python + FastAPI + Selenium</span>
-            <span class="row-title">Bot de vagas</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/gestao-loja-java-mysql" target="_blank" rel="noopener"
-             data-desc="Estoque e vendas em camadas, com Bean Validation, transações e BigDecimal para valores.">
-            <span class="row-label">Java + Spring Boot 3 + MySQL</span>
-            <span class="row-title">Gestão de loja</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/Hercules-festas.v3" target="_blank" rel="noopener"
-             data-desc="Pedidos, estoque e confirmação automática por WhatsApp para uma locadora de festas. Freela entregue do zero.">
-            <span class="row-label">Python + SQLite + WhatsApp API · freela</span>
-            <span class="row-title">Hércules Festas</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/blog-tech-IA-main" target="_blank" rel="noopener"
-             data-desc="Blog que se publica sozinho: um script Python gera os posts e o CI/CD coloca no ar.">
-            <span class="row-label">Python + Jekyll + GitHub Actions</span>
-            <span class="row-title">Blog Tech IA</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/codigo-chatbot" target="_blank" rel="noopener"
-             data-desc="Assistente de terminal que analisa código Java e Python, aponta erros e explica conceitos.">
-            <span class="row-label">Java + POO + Terminal</span>
-            <span class="row-title">Professora Anna</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-      </ul>
-      <div class="preview" id="preview" aria-hidden="true"><p></p></div>
-    </section>
-
     <!-- FAIXA DE TEXTO -->
     <section class="band" aria-label="Bernardo. Full stack. Spring Boot. Angular. Java. Do legado ao moderno. SQL. IA aplicada.">
       <div class="band-row" aria-hidden="true">
@@ -238,6 +307,7 @@
 
     <!-- CONTATO -->
     <section class="contact" id="contato">
+      <h2 class="contact-head reveal">Vamos <em>conversar</em>.</h2>
       <p class="contact-kicker reveal">Quer trocar ideia sobre um projeto ou oportunidade? Pode me chamar.</p>
       <a class="contact-mail reveal" href="mailto:contato.bernardopd@gmail.com">contato.bernardopd<wbr />@gmail.com</a>
       <p class="contact-alt reveal">
@@ -269,6 +339,6 @@
     <p class="footer-word" aria-hidden="true">Bernardo D.</p>
   </footer>
 
-  <script src="js/script.js?v=20261101"></script>
+  <script src="js/script.js?v=mono1"></script>
 </body>
 </html>
