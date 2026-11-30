@@ -316,6 +316,7 @@
     book.style.setProperty('--l', cur);
     book.style.setProperty('--r', N - cur);
     book.classList.toggle('open', cur > 0);
+    book.classList.toggle('at-end', cur === N);
     stage.classList.toggle('is-open', cur > 0);
     prevB.disabled = cur === 0;
     nextB.disabled = cur === N;
@@ -337,13 +338,28 @@
 
   function next() { if (cur < N) { cur++; render(cur - 1); } }
   function prev() { if (cur > 0) { cur--; render(cur); } }
-  function close() {
-    (function step() { if (cur > 0) { prev(); setTimeout(step, 110); } })();
+  function close() { goTo(0); }
+  // folheia rápido até a página pedida (usado pelos portos da carta)
+  function goTo(target) {
+    (function step() {
+      if (cur === target) return;
+      if (cur > target) prev(); else next();
+      setTimeout(step, 110);
+    })();
   }
 
   book.addEventListener('click', function (e) {
     if (e.target.closest('a')) return;
     if (e.target.closest('[data-book="close"]')) { close(); return; }
+    var port = e.target.closest('[data-goto]');
+    if (port) {
+      var dest = port.getAttribute('data-goto');
+      if (dest.charAt(0) === '#') {
+        var el = document.querySelector(dest);
+        if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      } else goTo(parseInt(dest, 10));
+      return;
+    }
     if (cur === 0) { next(); return; }
     var r = base.getBoundingClientRect();
     var edge = r.left + (mobile.matches ? r.width * 0.3 : 0);

@@ -420,6 +420,55 @@ body::after {
   .ribbon { right: 22px; width: 12px; }
 }
 
+/* ---- carta de navegação: um mapa que atravessa a lombada ---- */
+.pg-chart .chart {
+  position: absolute; left: 0; top: 31%; width: 100%; height: auto; aspect-ratio: 4 / 3;
+  overflow: hidden; font-family: var(--mono);
+}
+.pg-chart .chart-full { display: none; }
+.ch-grid { stroke: rgba(20,20,20,.09); stroke-width: 1; }
+.ch-wave { font-size: 11px; fill: rgba(20,20,20,.28); letter-spacing: -.1em; }
+.ch-route {
+  fill: none; stroke: var(--ink); stroke-width: 1.8; stroke-linecap: round;
+  stroke-dasharray: 1 6;
+}
+.ch-plan { fill: none; stroke: var(--ink); stroke-width: 1.2; stroke-dasharray: 7 6; opacity: .45; }
+.ch-dot { fill: var(--paper); stroke: var(--ink); stroke-width: 1.8; }
+.ch-name { font-size: 12.5px; font-weight: 700; fill: var(--ink); text-anchor: middle; letter-spacing: -.02em; }
+.ch-det { font-size: 9px; fill: rgba(20,20,20,.65); text-anchor: middle; letter-spacing: .06em; text-transform: uppercase; }
+.ch-port.is-plan .ch-dot { stroke-dasharray: 2 2; }
+.ch-port.is-plan text { opacity: .55; }
+.ch-port.is-link { cursor: pointer; }
+.ch-port.is-link .ch-dot { transition: r .25s var(--ease), fill .25s; }
+.ch-port.is-link:hover .ch-dot { r: 8; fill: var(--ink); }
+.ch-port.is-link:hover .ch-name { text-decoration: underline dotted; }
+.ch-ship path { fill: var(--ink); }
+.ch-ship { animation: bob 2.6s ease-in-out infinite; }
+@keyframes bob { 50% { transform: translateY(-3px) rotate(-3deg); } }
+.ch-ship { transform-box: fill-box; transform-origin: center; }
+.ch-pulse { fill: none; stroke: var(--ink); stroke-width: 1; transform-box: fill-box; transform-origin: center; animation: pulse 2.2s ease-out infinite; }
+@keyframes pulse { from { transform: scale(.4); opacity: .9; } to { transform: scale(2.2); opacity: 0; } }
+.ch-rose use { color: rgba(20,20,20,.45); }
+.ch-n { font-size: 11px; font-weight: 700; text-anchor: middle; fill: var(--ink); }
+
+/* a rota "se desenha" quando a carta aparece */
+.book.at-end .ch-route { animation: route 2.4s ease-out both; }
+@keyframes route { from { stroke-dashoffset: 400; } to { stroke-dashoffset: 0; } }
+
+.pg-legend { margin-top: 16px; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; font-size: 9.5px; letter-spacing: .12em; text-transform: uppercase; opacity: .7; }
+.lg-route, .lg-plan { display: inline-block; width: 26px; height: 0; border-top: 2px dotted var(--ink); }
+.lg-plan { border-top: 1.5px dashed var(--ink); opacity: .6; margin-left: 10px; }
+.pg-chart.pg-back .pg-link { margin: auto 0 14px; }
+.pg-chart.pg-left .pg-note { margin-bottom: 34px; }
+
+@media (max-width: 760px) {
+  .pg-chart .chart { display: none; }
+  .pg-chart .chart-full { display: block; top: 26%; aspect-ratio: 8 / 3; }
+  .ch-name { font-size: 22px; }           /* o mapa inteiro encolhe ~40% no celular */
+  .ch-det { display: none; }
+  .ch-port.is-plan .ch-name { text-anchor: end; }
+}
+
 /* controles */
 .book-ctrl {
   display: flex; justify-content: center; align-items: center; gap: clamp(18px, 4vw, 48px);
