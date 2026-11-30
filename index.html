@@ -14,8 +14,8 @@
   <title>Bernardo P.D. | Desenvolvedor Full Stack</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@300;400;500;700;800&family=Fragment+Mono&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=20261101" />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="css/style.css?v=mono7" />
 </head>
 <body>
 
@@ -26,13 +26,13 @@
 
   <!-- NAVBAR -->
   <header class="nav" id="nav">
-    <a href="#topo" class="nav-brand">Bernardo D.</a>
-    <span class="nav-loc">Diretamente do Rio de Janeiro, Brasil</span>
+    <a href="#topo" class="nav-brand"><span class="nav-mark">[…]</span> Bernardo D.</a>
     <nav class="nav-links" id="navLinks" aria-label="Seções">
       <a href="#topo">Início</a>
       <a href="#sobre">Sobre</a>
-      <a href="#experiencia">Experiência</a>
       <a href="#projetos">Projetos</a>
+      <a href="#metodo">Método</a>
+      <a href="#experiencia">Experiência</a>
       <a href="#contato">Contato</a>
       <a href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener">Currículo</a>
     </nav>
@@ -43,17 +43,27 @@
 
     <!-- HERO -->
     <section class="hero" id="topo">
-      <figure class="hero-photo">
-        <img src="assets/foto-hero.jpg" alt="Retrato em preto e branco de Bernardo Dutra" width="800" height="940" />
+      <div class="hero-copy">
+        <p class="hero-kicker">[ Dev full stack · Rio de Janeiro ]</p>
+        <h1 class="hero-head">Eu dou <span class="strike">manutenção</span><br />futuro a sistemas<br />legados.<span class="caret" aria-hidden="true"></span></h1>
+        <p class="hero-story">Sou Bernardo, desenvolvedor full stack na Bradesco Seguros. Migro módulos legados de Java EJB para Spring Boot e Angular, um por vez, sem perder um dado no caminho, até o sistema velho virar outro por dentro.</p>
+        <div class="hero-actions">
+          <a class="btn-tag" href="#sobre">Minha história <span aria-hidden="true">→</span></a>
+          <a class="btn-link" href="#contato">Falar comigo</a>
+        </div>
+      </div>
+
+      <figure class="hero-portrait" id="portrait" aria-label="Retrato de Bernardo Dutra em pontilhado preto e branco, se desfazendo em caracteres">
+        <img src="assets/foto-hero.jpg" alt="Retrato de Bernardo Dutra" width="800" height="940" />
+        <canvas class="dither" aria-hidden="true"></canvas>
+        <canvas class="glyphs" aria-hidden="true"></canvas>
       </figure>
-      <h1 class="hero-title">
-        <span class="line"><span>Dev</span></span>
-        <span class="line"><span>Full Stack</span></span>
-      </h1>
-      <p class="hero-sub">
-        Java, Spring Boot e Angular. Hoje modernizando o sistema
-        jurídico da Bradesco Seguros, do legado ao micro-frontend
-      </p>
+
+      <div class="hero-strip">
+        <span>Fig. 01 — o dev, meio compilado</span>
+        <span>De dia: Bradesco Seguros · À noite: agentes de IA</span>
+        <span>ADS · Estácio · 2027</span>
+      </div>
     </section>
 
     <!-- SOBRE -->
@@ -62,8 +72,8 @@
         <h2 class="big reveal">Problema real primeiro.<br />Código depois.</h2>
         <div class="about-text reveal">
           <p>
-            Sou Bernardo Pereira Dutra, desenvolvedor full stack no Rio de Janeiro, com cerca de 2 anos na área de tecnologia.
-            Hoje estou na Bradesco Seguros como estagiário de desenvolvimento full stack, modernizando o sistema jurídico:
+            Sou Bernardo Pereira Dutra, desenvolvedor <em>full stack</em> no Rio de Janeiro, com cerca de 2 anos na área de tecnologia.
+            Hoje estou na <em>Bradesco Seguros</em> como estagiário de desenvolvimento full stack, modernizando o sistema jurídico:
             migro módulos legados em Java EJB para Spring Boot no back-end e Angular no front-end.
           </p>
           <p>
@@ -83,6 +93,285 @@
             <div><dt>IA aplicada</dt><dd>Assistentes de código, engenharia de prompt, agentes</dd></div>
             <div><dt>Idiomas</dt><dd>Português nativo, inglês avançado, espanhol básico</dd></div>
           </dl>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTROS PROJETOS -->
+    <section class="section" id="projetos">
+      <div class="head">
+        <h2 class="big reveal"><em>Projetos</em></h2>
+        <p class="head-note reveal">Diário de bordo.<br />Passe a página.</p>
+      </div>
+
+      <div class="book-stage" id="bookStage">
+        <div class="book" id="book" tabindex="0" role="region" aria-roledescription="livro" aria-label="Diário de bordo com meus projetos. Use as setas do teclado ou clique na página para virar.">
+          <span class="edge edge-l" aria-hidden="true"></span>
+          <span class="edge edge-r" aria-hidden="true"></span>
+          <div class="book-base">
+            <div class="pg pg-right pg-back pg-chart">
+              <p class="pg-run">Contracapa</p>
+              <p class="pg-legend"><span class="lg-route"></span> rota feita <span class="lg-plan"></span> rota planejada</p>
+              <svg class="chart" viewBox="400 0 400 300" focusable="false"><line x1="0" y1="0" x2="0" y2="300" class="ch-grid"/><line x1="50" y1="0" x2="50" y2="300" class="ch-grid"/><line x1="100" y1="0" x2="100" y2="300" class="ch-grid"/><line x1="150" y1="0" x2="150" y2="300" class="ch-grid"/><line x1="200" y1="0" x2="200" y2="300" class="ch-grid"/><line x1="250" y1="0" x2="250" y2="300" class="ch-grid"/><line x1="300" y1="0" x2="300" y2="300" class="ch-grid"/><line x1="350" y1="0" x2="350" y2="300" class="ch-grid"/><line x1="400" y1="0" x2="400" y2="300" class="ch-grid"/><line x1="450" y1="0" x2="450" y2="300" class="ch-grid"/><line x1="500" y1="0" x2="500" y2="300" class="ch-grid"/><line x1="550" y1="0" x2="550" y2="300" class="ch-grid"/><line x1="600" y1="0" x2="600" y2="300" class="ch-grid"/><line x1="650" y1="0" x2="650" y2="300" class="ch-grid"/><line x1="700" y1="0" x2="700" y2="300" class="ch-grid"/><line x1="750" y1="0" x2="750" y2="300" class="ch-grid"/><line x1="800" y1="0" x2="800" y2="300" class="ch-grid"/><line x1="0" y1="0" x2="800" y2="0" class="ch-grid"/><line x1="0" y1="50" x2="800" y2="50" class="ch-grid"/><line x1="0" y1="100" x2="800" y2="100" class="ch-grid"/><line x1="0" y1="150" x2="800" y2="150" class="ch-grid"/><line x1="0" y1="200" x2="800" y2="200" class="ch-grid"/><line x1="0" y1="250" x2="800" y2="250" class="ch-grid"/><line x1="0" y1="300" x2="800" y2="300" class="ch-grid"/><text x="110" y="60" class="ch-wave">~ ~</text><text x="250" y="40" class="ch-wave">~ ~</text><text x="360" y="140" class="ch-wave">~ ~</text><text x="90" y="160" class="ch-wave">~ ~</text><text x="230" y="280" class="ch-wave">~ ~</text><text x="420" y="230" class="ch-wave">~ ~</text><text x="540" y="270" class="ch-wave">~ ~</text><text x="560" y="40" class="ch-wave">~ ~</text><text x="700" y="250" class="ch-wave">~ ~</text><text x="760" y="160" class="ch-wave">~ ~</text><text x="350" y="270" class="ch-wave">~ ~</text><text x="660" y="30" class="ch-wave">~ ~</text><path d="M62 236 C 96 170, 128 128, 168 118 S 262 222, 300 214 S 432 86, 486 92 S 584 184, 622 176" class="ch-route"/><path d="M622 176 S 708 84, 742 70" class="ch-plan"/><g class="ch-port is-link" data-goto="2" role="link" tabindex="-1" aria-label="Projetos pessoais, fev–mar 2026 · 5 projetos"><circle cx="486" cy="92" r="5" class="ch-dot"/><text x="486" y="66" class="ch-name">Projetos pessoais</text><text x="486" y="78" class="ch-det">fev–mar 2026 · 5 projetos</text></g><g class="ch-port is-link is-now" data-goto="#experiencia" role="link" tabindex="-1" aria-label="Bradesco Seguros, jun 2026 · porto atual"><circle cx="622" cy="176" r="12" class="ch-pulse"/><g transform="translate(622 172)"><g class="ch-ship"><path d="M-11 0 H11 L7 7 H-7 Z"/><path d="M0 0 V-16 L9 -4 H0 Z"/></g></g><text x="622" y="198" class="ch-name">Bradesco Seguros</text><text x="622" y="210" class="ch-det">jun 2026 · porto atual</text></g><g class="ch-port is-plan"><circle cx="742" cy="70" r="5" class="ch-dot"/><text x="742" y="92" class="ch-name">ADS concluído</text><text x="742" y="104" class="ch-det">jun 2027 · rota planejada</text></g><g class="ch-rose" transform="translate(728 236)"><use href="#i-star" x="-22" y="-22" width="44" height="44"/><text x="0" y="-28" class="ch-n">N</text></g></svg>
+              <svg class="chart chart-full" viewBox="0 0 800 300" focusable="false"><line x1="0" y1="0" x2="0" y2="300" class="ch-grid"/><line x1="50" y1="0" x2="50" y2="300" class="ch-grid"/><line x1="100" y1="0" x2="100" y2="300" class="ch-grid"/><line x1="150" y1="0" x2="150" y2="300" class="ch-grid"/><line x1="200" y1="0" x2="200" y2="300" class="ch-grid"/><line x1="250" y1="0" x2="250" y2="300" class="ch-grid"/><line x1="300" y1="0" x2="300" y2="300" class="ch-grid"/><line x1="350" y1="0" x2="350" y2="300" class="ch-grid"/><line x1="400" y1="0" x2="400" y2="300" class="ch-grid"/><line x1="450" y1="0" x2="450" y2="300" class="ch-grid"/><line x1="500" y1="0" x2="500" y2="300" class="ch-grid"/><line x1="550" y1="0" x2="550" y2="300" class="ch-grid"/><line x1="600" y1="0" x2="600" y2="300" class="ch-grid"/><line x1="650" y1="0" x2="650" y2="300" class="ch-grid"/><line x1="700" y1="0" x2="700" y2="300" class="ch-grid"/><line x1="750" y1="0" x2="750" y2="300" class="ch-grid"/><line x1="800" y1="0" x2="800" y2="300" class="ch-grid"/><line x1="0" y1="0" x2="800" y2="0" class="ch-grid"/><line x1="0" y1="50" x2="800" y2="50" class="ch-grid"/><line x1="0" y1="100" x2="800" y2="100" class="ch-grid"/><line x1="0" y1="150" x2="800" y2="150" class="ch-grid"/><line x1="0" y1="200" x2="800" y2="200" class="ch-grid"/><line x1="0" y1="250" x2="800" y2="250" class="ch-grid"/><line x1="0" y1="300" x2="800" y2="300" class="ch-grid"/><text x="110" y="60" class="ch-wave">~ ~</text><text x="250" y="40" class="ch-wave">~ ~</text><text x="360" y="140" class="ch-wave">~ ~</text><text x="90" y="160" class="ch-wave">~ ~</text><text x="230" y="280" class="ch-wave">~ ~</text><text x="420" y="230" class="ch-wave">~ ~</text><text x="540" y="270" class="ch-wave">~ ~</text><text x="560" y="40" class="ch-wave">~ ~</text><text x="700" y="250" class="ch-wave">~ ~</text><text x="760" y="160" class="ch-wave">~ ~</text><text x="350" y="270" class="ch-wave">~ ~</text><text x="660" y="30" class="ch-wave">~ ~</text><path d="M62 236 C 96 170, 128 128, 168 118 S 262 222, 300 214 S 432 86, 486 92 S 584 184, 622 176" class="ch-route"/><path d="M622 176 S 708 84, 742 70" class="ch-plan"/><g class="ch-port"><circle cx="62" cy="236" r="5" class="ch-dot"/><text x="62" y="258" class="ch-name">Estácio</text><text x="62" y="270" class="ch-det">jul 2024 · partida</text></g><g class="ch-port is-link" data-goto="#experiencia" role="link" tabindex="-1" aria-label="Navegação Elcano, set 2024 · 11 navios"><circle cx="168" cy="118" r="5" class="ch-dot"/><text x="168" y="92" class="ch-name">Navegação Elcano</text><text x="168" y="104" class="ch-det">set 2024 · 11 navios</text></g><g class="ch-port is-link" data-goto="3" role="link" tabindex="-1" aria-label="Hércules Festas, set 2025 · freela"><circle cx="300" cy="214" r="5" class="ch-dot"/><text x="300" y="236" class="ch-name">Hércules Festas</text><text x="300" y="248" class="ch-det">set 2025 · freela</text></g><g class="ch-port is-link" data-goto="2" role="link" tabindex="-1" aria-label="Projetos pessoais, fev–mar 2026 · 5 projetos"><circle cx="486" cy="92" r="5" class="ch-dot"/><text x="486" y="66" class="ch-name">Projetos pessoais</text><text x="486" y="78" class="ch-det">fev–mar 2026 · 5 projetos</text></g><g class="ch-port is-link is-now" data-goto="#experiencia" role="link" tabindex="-1" aria-label="Bradesco Seguros, jun 2026 · porto atual"><circle cx="622" cy="176" r="12" class="ch-pulse"/><g transform="translate(622 172)"><g class="ch-ship"><path d="M-11 0 H11 L7 7 H-7 Z"/><path d="M0 0 V-16 L9 -4 H0 Z"/></g></g><text x="622" y="198" class="ch-name">Bradesco Seguros</text><text x="622" y="210" class="ch-det">jun 2026 · porto atual</text></g><g class="ch-port is-plan"><circle cx="742" cy="70" r="5" class="ch-dot"/><text x="742" y="92" class="ch-name">ADS concluído</text><text x="742" y="104" class="ch-det">jun 2027 · rota planejada</text></g><g class="ch-rose" transform="translate(728 236)"><use href="#i-star" x="-22" y="-22" width="44" height="44"/><text x="0" y="-28" class="ch-n">N</text></g></svg>
+              <a class="pg-link" href="https://github.com/bernardop-d" target="_blank" rel="noopener">O resto da carga está no GitHub <span aria-hidden="true">→</span></a>
+              <button class="pg-close" type="button" data-book="close">Fechar o diário ↺</button>
+            </div>
+          </div>
+          <div class="leaf" data-i="0">
+            <div class="face front">
+              <div class="cover">
+                <div class="cover-top"><span class="cover-mark">[…]</span><span>Nº 001</span></div>
+                <div>
+                  <svg class="cover-rose" width="54" height="54" aria-hidden="true"><use href="#i-star"/></svg>
+                  <h3 class="cover-title">Diário<br />de bordo.</h3>
+                  <p class="cover-kicker">Registro de viagens de um dev</p>
+                </div>
+                <p class="cover-author">B. P. Dutra · Rio de Janeiro</p>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-toc">
+                <p class="pg-run">Diário de bordo</p>
+                <h3 class="pg-h">Índice de<br />entradas</h3>
+                <ol class="toc">
+                  <li class="toc-feat"><span>I</span><span class="toc-name">Agente executor</span><span class="toc-dots"></span><span>4</span></li>
+                  <li><span>01</span><span class="toc-name">Hércules Festas</span><span class="toc-dots"></span><span>6</span></li>
+                  <li><span>02</span><span class="toc-name">Gestão de loja</span><span class="toc-dots"></span><span>8</span></li>
+                  <li><span>03</span><span class="toc-name">Bot de vagas</span><span class="toc-dots"></span><span>10</span></li>
+                  <li><span>04</span><span class="toc-name">Professora Anna</span><span class="toc-dots"></span><span>12</span></li>
+                  <li><span>05</span><span class="toc-name">Blog Tech IA</span><span class="toc-dots"></span><span>14</span></li>
+                </ol>
+                <p class="pg-note">Carta de navegação na pág. 16. Em ordem de viagem. A entrada I vem primeiro porque é a que eu mais gosto.</p>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="1">
+            <div class="face front">
+              <div class="pg pg-right pg-intro">
+                <p class="pg-run">Ex libris</p>
+                <div class="exlibris">
+                  <p class="exlibris-k">Este diário pertence a</p>
+                  <p class="exlibris-name">Bernardo P. Dutra</p>
+                </div>
+                <p class="pg-epigraph">Antes do código, foram 11 navios na Navegação Elcano. Aqui ficam as viagens que vieram depois.</p>
+                <p class="pg-hint">passe a página <span aria-hidden="true">→</span></p>
+                <span class="pg-folio">3</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page pg-feature">
+                <p class="pg-run">Entrada I · em destaque</p>
+                <span class="pg-flag">[ Em destaque ]</span>
+                <span class="pg-big" aria-hidden="true">I</span>
+                <h3 class="pg-title">Agente executor</h3>
+                <p class="pg-stack">mar 2026</p>
+                <p class="pg-lead">Um sistema multi-agente que recebe um problema em linguagem natural e o resolve sozinho: um agente pesquisa na web, outro escreve e executa código, e um agente raiz orquestra tudo.</p>
+                <span class="pg-folio">4</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="2">
+            <div class="face front">
+              <div class="pg pg-right pg-feature-r">
+                <span class="ribbon" aria-hidden="true"></span>
+                <p class="pg-run">Entrada I — Agente executor</p>
+                <h4 class="pg-mtitle">Agente executor</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>mar 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Python · Google ADK · Gemini 2.5 Flash</td></tr>
+                </table>
+                <p class="pg-label">Ocorrência</p>
+                <p class="pg-desc">Tarefas que exigem pesquisar, escrever código e validar o resultado normalmente precisam de um humano no meio de cada etapa.</p>
+                <p class="pg-label">Manobra</p>
+                <p class="pg-desc">Três agentes com responsabilidades separadas e um orquestrador raiz que decide quem age a cada passo, com ferramentas de web e execução de código.</p>
+                <p class="pg-label">Chegada</p>
+                <p class="pg-desc">O usuário descreve o objetivo e o sistema entrega a solução de ponta a ponta, sem intervenção manual entre as etapas.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/agent-executor-codigo" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">5</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">set – nov 2025</span>
+                <span class="pg-big" aria-hidden="true">01</span>
+                <h3 class="pg-title">Hércules Festas</h3>
+                <p class="pg-stack">Entrada Nº 01</p>
+                <span class="pg-folio">6</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="3">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 01 — Hércules Festas</p>
+                <h4 class="pg-mtitle">Hércules Festas</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>set – nov 2025</td></tr>
+                  <tr><th scope="row">Porto</th><td>Freela · locadora de festas</td></tr>
+                  <tr><th scope="row">Rota</th><td>Python · SQLite · WhatsApp API</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">Pedidos, estoque e confirmação automática por WhatsApp para uma locadora de festas que anotava tudo em papel. Entregue do zero.</p>
+                <p class="pg-label">Chegada</p>
+                <p class="pg-desc">80% do trabalho manual eliminado e o dobro de atendimentos na alta temporada.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/Hercules-festas.v3" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">7</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">fev 2026</span>
+                <span class="pg-big" aria-hidden="true">02</span>
+                <h3 class="pg-title">Gestão de loja</h3>
+                <p class="pg-stack">Entrada Nº 02</p>
+                <span class="pg-folio">8</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="4">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 02 — Gestão de loja</p>
+                <h4 class="pg-mtitle">Gestão de loja</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>fev 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Java · Spring Boot 3 · MySQL</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">Estoque e vendas em camadas, com Bean Validation, transações e BigDecimal para valores.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/gestao-loja-java-mysql" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">9</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">fev 2026</span>
+                <span class="pg-big" aria-hidden="true">03</span>
+                <h3 class="pg-title">Bot de vagas</h3>
+                <p class="pg-stack">Entrada Nº 03</p>
+                <span class="pg-folio">10</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="5">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 03 — Bot de vagas</p>
+                <h4 class="pg-mtitle">Bot de vagas</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>fev 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Python · FastAPI · Selenium</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">API REST que varre o LinkedIn, filtra vagas por regime de trabalho e exporta CSV validado com Pydantic.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/linkedin-job-scraper" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">11</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">mar 2026</span>
+                <span class="pg-big" aria-hidden="true">04</span>
+                <h3 class="pg-title">Professora Anna</h3>
+                <p class="pg-stack">Entrada Nº 04</p>
+                <span class="pg-folio">12</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="6">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 04 — Professora Anna</p>
+                <h4 class="pg-mtitle">Professora Anna</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>mar 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Java · POO · Terminal</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">Assistente de terminal que analisa código Java e Python, aponta erros e explica conceitos.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/codigo-chatbot" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">13</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">mar 2026</span>
+                <span class="pg-big" aria-hidden="true">05</span>
+                <h3 class="pg-title">Blog Tech IA</h3>
+                <p class="pg-stack">Entrada Nº 05</p>
+                <span class="pg-folio">14</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="7">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 05 — Blog Tech IA</p>
+                <h4 class="pg-mtitle">Blog Tech IA</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>mar 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Python · Jekyll · GitHub Actions</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">Blog que se publica sozinho: um script Python gera os posts e o CI/CD coloca no ar.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/blog-tech-IA-main" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">15</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-chart">
+                <p class="pg-run">Carta de navegação</p>
+                <h3 class="pg-h">De navios<br />a seguros.</h3>
+                <svg class="chart" viewBox="0 0 400 300" focusable="false"><line x1="0" y1="0" x2="0" y2="300" class="ch-grid"/><line x1="50" y1="0" x2="50" y2="300" class="ch-grid"/><line x1="100" y1="0" x2="100" y2="300" class="ch-grid"/><line x1="150" y1="0" x2="150" y2="300" class="ch-grid"/><line x1="200" y1="0" x2="200" y2="300" class="ch-grid"/><line x1="250" y1="0" x2="250" y2="300" class="ch-grid"/><line x1="300" y1="0" x2="300" y2="300" class="ch-grid"/><line x1="350" y1="0" x2="350" y2="300" class="ch-grid"/><line x1="400" y1="0" x2="400" y2="300" class="ch-grid"/><line x1="450" y1="0" x2="450" y2="300" class="ch-grid"/><line x1="500" y1="0" x2="500" y2="300" class="ch-grid"/><line x1="550" y1="0" x2="550" y2="300" class="ch-grid"/><line x1="600" y1="0" x2="600" y2="300" class="ch-grid"/><line x1="650" y1="0" x2="650" y2="300" class="ch-grid"/><line x1="700" y1="0" x2="700" y2="300" class="ch-grid"/><line x1="750" y1="0" x2="750" y2="300" class="ch-grid"/><line x1="800" y1="0" x2="800" y2="300" class="ch-grid"/><line x1="0" y1="0" x2="800" y2="0" class="ch-grid"/><line x1="0" y1="50" x2="800" y2="50" class="ch-grid"/><line x1="0" y1="100" x2="800" y2="100" class="ch-grid"/><line x1="0" y1="150" x2="800" y2="150" class="ch-grid"/><line x1="0" y1="200" x2="800" y2="200" class="ch-grid"/><line x1="0" y1="250" x2="800" y2="250" class="ch-grid"/><line x1="0" y1="300" x2="800" y2="300" class="ch-grid"/><text x="110" y="60" class="ch-wave">~ ~</text><text x="250" y="40" class="ch-wave">~ ~</text><text x="360" y="140" class="ch-wave">~ ~</text><text x="90" y="160" class="ch-wave">~ ~</text><text x="230" y="280" class="ch-wave">~ ~</text><text x="420" y="230" class="ch-wave">~ ~</text><text x="540" y="270" class="ch-wave">~ ~</text><text x="560" y="40" class="ch-wave">~ ~</text><text x="700" y="250" class="ch-wave">~ ~</text><text x="760" y="160" class="ch-wave">~ ~</text><text x="350" y="270" class="ch-wave">~ ~</text><text x="660" y="30" class="ch-wave">~ ~</text><path d="M62 236 C 96 170, 128 128, 168 118 S 262 222, 300 214 S 432 86, 486 92 S 584 184, 622 176" class="ch-route"/><path d="M622 176 S 708 84, 742 70" class="ch-plan"/><g class="ch-port"><circle cx="62" cy="236" r="5" class="ch-dot"/><text x="62" y="258" class="ch-name">Estácio</text><text x="62" y="270" class="ch-det">jul 2024 · partida</text></g><g class="ch-port is-link" data-goto="#experiencia" role="link" tabindex="-1" aria-label="Navegação Elcano, set 2024 · 11 navios"><circle cx="168" cy="118" r="5" class="ch-dot"/><text x="168" y="92" class="ch-name">Navegação Elcano</text><text x="168" y="104" class="ch-det">set 2024 · 11 navios</text></g><g class="ch-port is-link" data-goto="3" role="link" tabindex="-1" aria-label="Hércules Festas, set 2025 · freela"><circle cx="300" cy="214" r="5" class="ch-dot"/><text x="300" y="236" class="ch-name">Hércules Festas</text><text x="300" y="248" class="ch-det">set 2025 · freela</text></g></svg>
+                <p class="pg-note">Ainda em alto-mar.</p>
+                <span class="pg-folio">16</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="book-ctrl" aria-label="Navegação do livro">
+        <button type="button" data-book="prev" aria-label="Página anterior">← Anterior</button>
+        <span class="book-count" id="bookCount" aria-live="polite">[ clique para abrir ]</span>
+        <button type="button" data-book="next" aria-label="Próxima página">Próxima →</button>
+      </div>
+    </section>
+
+    <!-- MÉTODO -->
+    <section class="section" id="metodo">
+      <div class="head">
+        <h2 class="big reveal">Como eu <em>trabalho</em></h2>
+        <p class="head-note reveal">Antes de subir código,<br />eu me pergunto:</p>
+      </div>
+
+      <div class="method">
+        <div class="method-row reveal">
+          <h3 class="method-q">Resolve um problema real?</h3>
+          <p class="method-a">Código bonito que não muda a vida de ninguém é hobby. Começo pela dor, não pela stack.</p>
+        </div>
+        <div class="method-row reveal">
+          <h3 class="method-q">Alguém mantém isso depois de mim?</h3>
+          <p class="method-a">POO, Design Patterns e DRY existem pra isso. Prefiro o óbvio legível ao esperto ilegível.</p>
+        </div>
+        <div class="method-row reveal">
+          <h3 class="method-q">Os dados continuam íntegros?</h3>
+          <p class="method-a">Migrando legado ou escrevendo SQL em produção, o dado certo vale mais que a entrega rápida.</p>
+        </div>
+        <div class="method-row reveal">
+          <h3 class="method-q">Dá pra automatizar?</h3>
+          <p class="method-a">Se a máquina pode fazer, a máquina faz. Já transformei horas de trabalho manual em minutos mais de uma vez.</p>
         </div>
       </div>
     </section>
@@ -156,66 +445,6 @@
       </div>
     </section>
 
-    <!-- PROJETOS -->
-    <section class="section" id="projetos">
-      <div class="head">
-        <h2 class="big reveal">Projetos em<br />destaque</h2>
-        <p class="head-note reveal">Automação dá velocidade.<br />Arquitetura dá futuro.</p>
-      </div>
-
-      <ul class="rows" id="projectRows">
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/agent-executor-codigo" target="_blank" rel="noopener"
-             data-desc="Um agente pesquisa na web, outro escreve e executa código, e um agente raiz orquestra tudo.">
-            <span class="row-label">Python + Google ADK + Gemini 2.5 Flash</span>
-            <span class="row-title">Agente executor</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/linkedin-job-scraper" target="_blank" rel="noopener"
-             data-desc="API REST que varre o LinkedIn, filtra vagas por regime de trabalho e exporta CSV validado com Pydantic.">
-            <span class="row-label">Python + FastAPI + Selenium</span>
-            <span class="row-title">Bot de vagas</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/gestao-loja-java-mysql" target="_blank" rel="noopener"
-             data-desc="Estoque e vendas em camadas, com Bean Validation, transações e BigDecimal para valores.">
-            <span class="row-label">Java + Spring Boot 3 + MySQL</span>
-            <span class="row-title">Gestão de loja</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/Hercules-festas.v3" target="_blank" rel="noopener"
-             data-desc="Pedidos, estoque e confirmação automática por WhatsApp para uma locadora de festas. Freela entregue do zero.">
-            <span class="row-label">Python + SQLite + WhatsApp API · freela</span>
-            <span class="row-title">Hércules Festas</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/blog-tech-IA-main" target="_blank" rel="noopener"
-             data-desc="Blog que se publica sozinho: um script Python gera os posts e o CI/CD coloca no ar.">
-            <span class="row-label">Python + Jekyll + GitHub Actions</span>
-            <span class="row-title">Blog Tech IA</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/codigo-chatbot" target="_blank" rel="noopener"
-             data-desc="Assistente de terminal que analisa código Java e Python, aponta erros e explica conceitos.">
-            <span class="row-label">Java + POO + Terminal</span>
-            <span class="row-title">Professora Anna</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-      </ul>
-      <div class="preview" id="preview" aria-hidden="true"><p></p></div>
-    </section>
-
     <!-- FAIXA DE TEXTO -->
     <section class="band" aria-label="Bernardo. Full stack. Spring Boot. Angular. Java. Do legado ao moderno. SQL. IA aplicada.">
       <div class="band-row" aria-hidden="true">
@@ -238,6 +467,7 @@
 
     <!-- CONTATO -->
     <section class="contact" id="contato">
+      <h2 class="contact-head reveal">Vamos <em>conversar</em>.</h2>
       <p class="contact-kicker reveal">Quer trocar ideia sobre um projeto ou oportunidade? Pode me chamar.</p>
       <a class="contact-mail reveal" href="mailto:contato.bernardopd@gmail.com">contato.bernardopd<wbr />@gmail.com</a>
       <p class="contact-alt reveal">
@@ -269,6 +499,6 @@
     <p class="footer-word" aria-hidden="true">Bernardo D.</p>
   </footer>
 
-  <script src="js/script.js?v=20261101"></script>
+  <script src="js/script.js?v=mono5"></script>
 </body>
 </html>
