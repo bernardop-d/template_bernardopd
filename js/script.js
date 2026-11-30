@@ -282,3 +282,104 @@
     t = setTimeout(function () { if (fig.classList.contains('ready')) { sizeGlyphs(); if (reduce) drawFrame(); } }, 150);
   });
 })();
+
+/* ================================================================
+   LIVRO DE PROJETOS — abre a capa e vira as folhas.
+   Clique na página da direita (ou → / arraste) avança; na da
+   esquerda (ou ← / arraste) volta. Sem abas, só passar a página.
+   ================================================================ */
+(function () {
+  var book = document.getElementById('book');
+  if (!book) return;
+  var stage = document.getElementById('bookStage');
+  var base = book.querySelector('.book-base');
+  var leaves = Array.prototype.slice.call(book.querySelectorAll('.leaf'));
+  var count = document.getElementById('bookCount');
+  var prevB = document.querySelector('[data-book="prev"]');
+  var nextB = document.querySelector('[data-book="next"]');
+  var mobile = window.matchMedia('(max-width: 760px)');
+  var N = leaves.length, PROJ = N - 3, cur = 0, bump = 0;   // capa, ex libris e destaque não contam
+
+  function restZ(i) { return i < cur ? i + 1 : 2 * N - i; }
+
+  function render(moving) {
+    leaves.forEach(function (leaf, i) {
+      leaf.classList.toggle('flipped', i < cur);
+      leaf.style.zIndex = i === moving ? 3 * N + (++bump) : (leaf.dataset.moving ? leaf.style.zIndex : restZ(i));
+      if (i === moving) leaf.dataset.moving = '1';
+      // só a frente/verso visível recebe foco de teclado (links dentro das páginas)
+      var visibleFront = i === cur, visibleBack = i === cur - 1;
+      leaf.querySelectorAll('.front a, .front button').forEach(function (el) { el.tabIndex = visibleFront && cur > 0 ? 0 : -1; });
+      leaf.querySelectorAll('.back a, .back button').forEach(function (el) { el.tabIndex = visibleBack ? 0 : -1; });
+    });
+    base.querySelectorAll('a, button').forEach(function (el) { el.tabIndex = cur === N ? 0 : -1; });
+    book.style.setProperty('--l', cur);
+    book.style.setProperty('--r', N - cur);
+    book.classList.toggle('open', cur > 0);
+    stage.classList.toggle('is-open', cur > 0);
+    prevB.disabled = cur === 0;
+    nextB.disabled = cur === N;
+    count.textContent =
+      cur === 0 ? '[ clique para abrir ]' :
+      cur === 1 ? 'Índice' :
+      cur === 2 ? 'Entrada I · em destaque' :
+      cur === N ? 'Ainda em alto-mar' :
+      'Entrada ' + ('0' + (cur - 2)).slice(-2) + ' / ' + ('0' + PROJ).slice(-2);
+  }
+
+  leaves.forEach(function (leaf, i) {
+    leaf.addEventListener('transitionend', function (e) {
+      if (e.target !== leaf || e.propertyName !== 'transform') return;
+      delete leaf.dataset.moving;
+      leaf.style.zIndex = restZ(i);
+    });
+  });
+
+  function next() { if (cur < N) { cur++; render(cur - 1); } }
+  function prev() { if (cur > 0) { cur--; render(cur); } }
+  function close() {
+    (function step() { if (cur > 0) { prev(); setTimeout(step, 110); } })();
+  }
+
+  book.addEventListener('click', function (e) {
+    if (e.target.closest('a')) return;
+    if (e.target.closest('[data-book="close"]')) { close(); return; }
+    if (cur === 0) { next(); return; }
+    var r = base.getBoundingClientRect();
+    var edge = r.left + (mobile.matches ? r.width * 0.3 : 0);
+    if (e.clientX < edge) prev(); else next();
+  });
+  prevB.addEventListener('click', prev);
+  nextB.addEventListener('click', next);
+
+  book.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowRight') { e.preventDefault(); next(); }
+    else if (e.key === 'ArrowLeft') { e.preventDefault(); prev(); }
+    else if ((e.key === 'Enter' || e.key === ' ') && e.target === book) { e.preventDefault(); next(); }
+  });
+
+  // arrastar no celular
+  var sx = null, sy = null;
+  book.addEventListener('touchstart', function (e) { sx = e.touches[0].clientX; sy = e.touches[0].clientY; }, { passive: true });
+  book.addEventListener('touchend', function (e) {
+    if (sx === null) return;
+    var dx = e.changedTouches[0].clientX - sx, dy = e.changedTouches[0].clientY - sy;
+    sx = null;
+    if (Math.abs(dx) < 40 || Math.abs(dx) < Math.abs(dy)) return;
+    if (dx < 0) next(); else prev();
+  });
+
+  // o diário abre sozinho quando entra na tela (uma vez), mostrando o índice
+  var touched = false;
+  ['click', 'keydown', 'touchstart'].forEach(function (ev) { book.addEventListener(ev, function () { touched = true; }); });
+  prevB.addEventListener('click', function () { touched = true; });
+  nextB.addEventListener('click', function () { touched = true; });
+  var autoIO = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    autoIO.disconnect();
+    setTimeout(function () { if (!touched && cur === 0) next(); }, 700);
+  }, { threshold: 0.6 });
+  autoIO.observe(book);
+
+  render(-1);
+})();

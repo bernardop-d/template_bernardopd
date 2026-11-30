@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=mono2" />
+  <link rel="stylesheet" href="css/style.css?v=mono6" />
 </head>
 <body>
 
@@ -30,7 +30,6 @@
     <nav class="nav-links" id="navLinks" aria-label="Seções">
       <a href="#topo">Início</a>
       <a href="#sobre">Sobre</a>
-      <a href="#destaque">Destaque</a>
       <a href="#projetos">Projetos</a>
       <a href="#metodo">Método</a>
       <a href="#experiencia">Experiência</a>
@@ -95,98 +94,255 @@
             <div><dt>Idiomas</dt><dd>Português nativo, inglês avançado, espanhol básico</dd></div>
           </dl>
 
-          <!-- Perspective Book (efeito 3D, CSS puro) -->
-          <div class="perspective-book reveal">
-            <div class="perspective-book-inner">
-              <span class="pb-spine"></span>
-              <h3 class="pb-title">Em constante aprendizado.</h3>
-              <svg class="pb-icon" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 7v14"/><path d="M3 18a1 1 0 0 1-1-1V4a1 1 0 0 1 1-1h5a4 4 0 0 1 4 4 4 4 0 0 1 4-4h5a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1h-6a3 3 0 0 0-3 3 3 3 0 0 0-3-3z"/></svg>
-            </div>
-          </div>
         </div>
       </div>
-    </section>
-
-    <!-- PROJETO EM DESTAQUE -->
-    <section class="section" id="destaque">
-      <div class="head">
-        <h2 class="big reveal">Projeto em <em>destaque</em></h2>
-        <p class="head-note reveal">O que eu construo<br />quando ninguém pede.</p>
-      </div>
-
-      <article class="feature reveal">
-        <div class="feature-top">
-          <h3 class="feature-title">Agente executor</h3>
-          <p class="feature-meta">Python · Google ADK · Gemini 2.5 Flash</p>
-        </div>
-        <p class="feature-lead">Um sistema <em>multi-agente</em> que recebe um problema em linguagem natural e o resolve sozinho: um agente pesquisa na web, outro escreve e executa código, e um agente raiz orquestra tudo.</p>
-
-        <div class="feature-grid">
-          <div class="feature-block">
-            <span class="fb-label">O problema</span>
-            <p>Tarefas que exigem pesquisar, escrever código e validar o resultado normalmente precisam de um humano no meio de cada etapa.</p>
-          </div>
-          <div class="feature-block">
-            <span class="fb-label">O que eu fiz</span>
-            <p>Modelei três agentes com responsabilidades separadas e um orquestrador raiz que decide quem age a cada passo, com ferramentas de web e execução de código.</p>
-          </div>
-          <div class="feature-block">
-            <span class="fb-label">O resultado</span>
-            <p>O usuário descreve o objetivo e o sistema entrega a solução de ponta a ponta, sem intervenção manual entre as etapas.</p>
-          </div>
-        </div>
-
-        <div class="feature-foot">
-          <div class="feature-tags"><span>Python</span><span>Google ADK</span><span>Gemini 2.5 Flash</span><span>Multi-agente</span><span>Orquestração</span></div>
-          <a class="feature-cta" href="https://github.com/bernardop-d/agent-executor-codigo" target="_blank" rel="noopener">Ver no GitHub <svg width="20" height="20"><use href="#i-arrow"/></svg></a>
-        </div>
-      </article>
     </section>
 
     <!-- OUTROS PROJETOS -->
     <section class="section" id="projetos">
       <div class="head">
-        <h2 class="big reveal">Outros <em>projetos</em></h2>
-        <p class="head-note reveal">Automação dá velocidade.<br />Arquitetura dá futuro.</p>
+        <h2 class="big reveal"><em>Projetos</em></h2>
+        <p class="head-note reveal">Diário de bordo.<br />Passe a página.</p>
       </div>
 
-      <ul class="rows" id="projectRows">
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/linkedin-job-scraper" target="_blank" rel="noopener">
-            <span class="row-label">Python · FastAPI · Selenium</span>
-            <span class="row-title">Bot de vagas</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/gestao-loja-java-mysql" target="_blank" rel="noopener">
-            <span class="row-label">Java · Spring Boot 3 · MySQL</span>
-            <span class="row-title">Gestão de loja</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/Hercules-festas.v3" target="_blank" rel="noopener">
-            <span class="row-label">Python · SQLite · WhatsApp API · freela</span>
-            <span class="row-title">Hércules Festas</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/blog-tech-IA-main" target="_blank" rel="noopener">
-            <span class="row-label">Python · Jekyll · GitHub Actions</span>
-            <span class="row-title">Blog Tech IA</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-        <li class="reveal">
-          <a class="row" href="https://github.com/bernardop-d/codigo-chatbot" target="_blank" rel="noopener">
-            <span class="row-label">Java · POO · Terminal</span>
-            <span class="row-title">Professora Anna</span>
-            <svg class="row-arrow" width="34" height="34"><use href="#i-arrow"/></svg>
-          </a>
-        </li>
-      </ul>
+      <div class="book-stage" id="bookStage">
+        <div class="book" id="book" tabindex="0" role="region" aria-roledescription="livro" aria-label="Diário de bordo com meus projetos. Use as setas do teclado ou clique na página para virar.">
+          <span class="edge edge-l" aria-hidden="true"></span>
+          <span class="edge edge-r" aria-hidden="true"></span>
+          <div class="book-base">
+            <div class="pg pg-right pg-back">
+              <p class="pg-run">Contracapa</p>
+              <p class="pg-epigraph">O resto da carga está no GitHub.</p>
+              <a class="pg-link" href="https://github.com/bernardop-d" target="_blank" rel="noopener">github.com/bernardop-d <span aria-hidden="true">→</span></a>
+              <button class="pg-close" type="button" data-book="close">Fechar o diário ↺</button>
+            </div>
+          </div>
+          <div class="leaf" data-i="0">
+            <div class="face front">
+              <div class="cover">
+                <div class="cover-top"><span class="cover-mark">[…]</span><span>Nº 001</span></div>
+                <div>
+                  <svg class="cover-rose" width="54" height="54" aria-hidden="true"><use href="#i-star"/></svg>
+                  <h3 class="cover-title">Diário<br />de bordo.</h3>
+                  <p class="cover-kicker">Registro de viagens de um dev</p>
+                </div>
+                <p class="cover-author">B. P. Dutra · Rio de Janeiro</p>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-toc">
+                <p class="pg-run">Diário de bordo</p>
+                <h3 class="pg-h">Índice de<br />entradas</h3>
+                <ol class="toc">
+                  <li class="toc-feat"><span>I</span><span class="toc-name">Agente executor</span><span class="toc-dots"></span><span>4</span></li>
+                  <li><span>01</span><span class="toc-name">Hércules Festas</span><span class="toc-dots"></span><span>6</span></li>
+                  <li><span>02</span><span class="toc-name">Gestão de loja</span><span class="toc-dots"></span><span>8</span></li>
+                  <li><span>03</span><span class="toc-name">Bot de vagas</span><span class="toc-dots"></span><span>10</span></li>
+                  <li><span>04</span><span class="toc-name">Professora Anna</span><span class="toc-dots"></span><span>12</span></li>
+                  <li><span>05</span><span class="toc-name">Blog Tech IA</span><span class="toc-dots"></span><span>14</span></li>
+                </ol>
+                <p class="pg-note">Em ordem de viagem. A entrada I vem primeiro porque é a que eu mais gosto.</p>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="1">
+            <div class="face front">
+              <div class="pg pg-right pg-intro">
+                <p class="pg-run">Ex libris</p>
+                <div class="exlibris">
+                  <p class="exlibris-k">Este diário pertence a</p>
+                  <p class="exlibris-name">Bernardo P. Dutra</p>
+                </div>
+                <p class="pg-epigraph">Antes do código, foram 11 navios na Navegação Elcano. Aqui ficam as viagens que vieram depois.</p>
+                <p class="pg-hint">passe a página <span aria-hidden="true">→</span></p>
+                <span class="pg-folio">3</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page pg-feature">
+                <p class="pg-run">Entrada I · em destaque</p>
+                <span class="pg-flag">[ Em destaque ]</span>
+                <span class="pg-big" aria-hidden="true">I</span>
+                <h3 class="pg-title">Agente executor</h3>
+                <p class="pg-stack">mar 2026</p>
+                <p class="pg-lead">Um sistema multi-agente que recebe um problema em linguagem natural e o resolve sozinho: um agente pesquisa na web, outro escreve e executa código, e um agente raiz orquestra tudo.</p>
+                <span class="pg-folio">4</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="2">
+            <div class="face front">
+              <div class="pg pg-right pg-feature-r">
+                <span class="ribbon" aria-hidden="true"></span>
+                <p class="pg-run">Entrada I — Agente executor</p>
+                <h4 class="pg-mtitle">Agente executor</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>mar 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Python · Google ADK · Gemini 2.5 Flash</td></tr>
+                </table>
+                <p class="pg-label">Ocorrência</p>
+                <p class="pg-desc">Tarefas que exigem pesquisar, escrever código e validar o resultado normalmente precisam de um humano no meio de cada etapa.</p>
+                <p class="pg-label">Manobra</p>
+                <p class="pg-desc">Três agentes com responsabilidades separadas e um orquestrador raiz que decide quem age a cada passo, com ferramentas de web e execução de código.</p>
+                <p class="pg-label">Chegada</p>
+                <p class="pg-desc">O usuário descreve o objetivo e o sistema entrega a solução de ponta a ponta, sem intervenção manual entre as etapas.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/agent-executor-codigo" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">5</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">set – nov 2025</span>
+                <span class="pg-big" aria-hidden="true">01</span>
+                <h3 class="pg-title">Hércules Festas</h3>
+                <p class="pg-stack">Entrada Nº 01</p>
+                <span class="pg-folio">6</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="3">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 01 — Hércules Festas</p>
+                <h4 class="pg-mtitle">Hércules Festas</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>set – nov 2025</td></tr>
+                  <tr><th scope="row">Porto</th><td>Freela · locadora de festas</td></tr>
+                  <tr><th scope="row">Rota</th><td>Python · SQLite · WhatsApp API</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">Pedidos, estoque e confirmação automática por WhatsApp para uma locadora de festas que anotava tudo em papel. Entregue do zero.</p>
+                <p class="pg-label">Chegada</p>
+                <p class="pg-desc">80% do trabalho manual eliminado e o dobro de atendimentos na alta temporada.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/Hercules-festas.v3" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">7</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">fev 2026</span>
+                <span class="pg-big" aria-hidden="true">02</span>
+                <h3 class="pg-title">Gestão de loja</h3>
+                <p class="pg-stack">Entrada Nº 02</p>
+                <span class="pg-folio">8</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="4">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 02 — Gestão de loja</p>
+                <h4 class="pg-mtitle">Gestão de loja</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>fev 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Java · Spring Boot 3 · MySQL</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">Estoque e vendas em camadas, com Bean Validation, transações e BigDecimal para valores.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/gestao-loja-java-mysql" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">9</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">fev 2026</span>
+                <span class="pg-big" aria-hidden="true">03</span>
+                <h3 class="pg-title">Bot de vagas</h3>
+                <p class="pg-stack">Entrada Nº 03</p>
+                <span class="pg-folio">10</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="5">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 03 — Bot de vagas</p>
+                <h4 class="pg-mtitle">Bot de vagas</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>fev 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Python · FastAPI · Selenium</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">API REST que varre o LinkedIn, filtra vagas por regime de trabalho e exporta CSV validado com Pydantic.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/linkedin-job-scraper" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">11</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">mar 2026</span>
+                <span class="pg-big" aria-hidden="true">04</span>
+                <h3 class="pg-title">Professora Anna</h3>
+                <p class="pg-stack">Entrada Nº 04</p>
+                <span class="pg-folio">12</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="6">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 04 — Professora Anna</p>
+                <h4 class="pg-mtitle">Professora Anna</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>mar 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Java · POO · Terminal</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">Assistente de terminal que analisa código Java e Python, aponta erros e explica conceitos.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/codigo-chatbot" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">13</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-title-page">
+                <p class="pg-run">Diário de bordo</p>
+                <span class="pg-stamp" aria-hidden="true">mar 2026</span>
+                <span class="pg-big" aria-hidden="true">05</span>
+                <h3 class="pg-title">Blog Tech IA</h3>
+                <p class="pg-stack">Entrada Nº 05</p>
+                <span class="pg-folio">14</span>
+              </div>
+            </div>
+          </div>
+          <div class="leaf" data-i="7">
+            <div class="face front">
+              <div class="pg pg-right">
+                <p class="pg-run">Entrada Nº 05 — Blog Tech IA</p>
+                <h4 class="pg-mtitle">Blog Tech IA</h4>
+                <table class="log">
+                  <tr><th scope="row">Data</th><td>mar 2026</td></tr>
+                  <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
+                  <tr><th scope="row">Rota</th><td>Python · Jekyll · GitHub Actions</td></tr>
+                </table>
+                <p class="pg-label">Registro</p>
+                <p class="pg-desc">Blog que se publica sozinho: um script Python gera os posts e o CI/CD coloca no ar.</p>
+                <a class="pg-link" href="https://github.com/bernardop-d/blog-tech-IA-main" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
+                <span class="pg-folio">15</span>
+              </div>
+            </div>
+            <div class="face back">
+              <div class="pg pg-left pg-end">
+                <p class="pg-run">Diário de bordo</p>
+                <h3 class="pg-h">Ainda em<br />alto-mar.</h3>
+                <p class="pg-note">A próxima entrada está sendo escrita agora, à noite, depois do expediente.</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="book-ctrl" aria-label="Navegação do livro">
+        <button type="button" data-book="prev" aria-label="Página anterior">← Anterior</button>
+        <span class="book-count" id="bookCount" aria-live="polite">[ clique para abrir ]</span>
+        <button type="button" data-book="next" aria-label="Próxima página">Próxima →</button>
+      </div>
     </section>
 
     <!-- MÉTODO -->
@@ -339,6 +495,6 @@
     <p class="footer-word" aria-hidden="true">Bernardo D.</p>
   </footer>
 
-  <script src="js/script.js?v=mono1"></script>
+  <script src="js/script.js?v=mono4"></script>
 </body>
 </html>
