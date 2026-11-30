@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#000000" />
+  <meta name="robots" content="noindex" />
+  <title>Homem ao mar · 404 | Bernardo P.D.</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet" />
+  <!-- caminhos absolutos: o GitHub Pages serve esta página em qualquer URL que não existe -->
+  <link rel="stylesheet" href="/css/style.css?v=mono8" />
+  <style>
+    .lost {
+      min-height: 100vh; min-height: 100svh;
+      display: grid; grid-template-rows: auto 1fr auto;
+      padding: 26px var(--pad);
+    }
+    .lost-nav { display: flex; justify-content: space-between; font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; }
+    .lost-nav a:first-child { font-weight: 700; }
+    .lost-nav span { color: var(--faint); }
+    .lost-main { display: grid; grid-template-columns: 1fr 1.1fr; align-items: center; gap: clamp(24px, 5vw, 80px); }
+    .lost-k { font-size: 11.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); margin-bottom: 20px; }
+    .lost-h { font-weight: 400; font-size: clamp(44px, 7vw, 104px); line-height: 1.02; letter-spacing: -.05em; }
+    .lost-p { margin-top: 24px; max-width: 42ch; color: var(--muted); font-size: 14.5px; line-height: 1.8; }
+    .lost-actions { display: flex; flex-wrap: wrap; align-items: center; gap: 28px; margin-top: 34px; }
+
+    .sea { width: 100%; height: auto; overflow: hidden; }
+    .sea .grid { stroke: rgba(232,230,225,.07); }
+    .sea .wave { fill: none; stroke: var(--fg); stroke-width: 1.4; stroke-dasharray: 1 7; stroke-linecap: round; opacity: .5; }
+    .sea .wave.w2 { opacity: .3; animation: drift 9s linear infinite; }
+    .sea .wave.w1 { animation: drift 7s linear infinite reverse; }
+    .sea .route { fill: none; stroke: var(--fg); stroke-width: 1.4; stroke-dasharray: 6 7; opacity: .45; }
+    .sea .q { font-family: var(--mono); font-size: 40px; fill: var(--fg); opacity: .6; text-anchor: middle; }
+    .sea .lbl { font-family: var(--mono); font-size: 11px; fill: var(--faint); letter-spacing: .14em; text-anchor: middle; text-transform: uppercase; }
+    .sea .boat path { fill: var(--fg); }
+    .sea .boat { transform-box: fill-box; transform-origin: 50% 100%; animation: rock 3.2s ease-in-out infinite; }
+    .sea .lifebuoy circle { fill: none; stroke: var(--fg); }
+    .sea .lifebuoy { transform-box: fill-box; transform-origin: center; animation: bobble 2.4s ease-in-out infinite; }
+    @keyframes rock { 0%, 100% { transform: rotate(-7deg) translateY(0); } 50% { transform: rotate(6deg) translateY(-5px); } }
+    @keyframes bobble { 50% { transform: translateY(-4px) rotate(20deg); } }
+    @keyframes drift { to { stroke-dashoffset: -64; } }
+
+    .lost-foot { display: flex; justify-content: space-between; gap: 20px; flex-wrap: wrap; font-size: 10.5px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+
+    @media (max-width: 860px) {
+      .lost-main { grid-template-columns: 1fr; padding: 40px 0; }
+      .sea { max-width: 520px; }
+    }
+  </style>
+</head>
+<body>
+  <div class="lost">
+    <nav class="lost-nav" aria-label="Topo">
+      <a href="/"><span aria-hidden="true">[…]</span> Bernardo D.</a>
+      <span>Erro 404</span>
+    </nav>
+
+    <main class="lost-main">
+      <div>
+        <p class="lost-k">[ Coordenada desconhecida ]</p>
+        <h1 class="lost-h">Homem<br />ao mar.</h1>
+        <p class="lost-p">A página que você procurou não está em nenhuma carta. Pode ter mudado de porto, ou nunca ter zarpado.</p>
+        <div class="lost-actions">
+          <a class="btn-tag" href="/">Voltar ao porto <span aria-hidden="true">→</span></a>
+          <a class="btn-link" href="/#projetos">Abrir o diário</a>
+        </div>
+      </div>
+
+      <svg class="sea" viewBox="0 0 520 360" role="img" aria-label="Um barquinho à deriva longe da rota pontilhada">
+        <g class="grid">
+          <line x1="0" y1="60" x2="520" y2="60" /><line x1="0" y1="140" x2="520" y2="140" />
+          <line x1="0" y1="220" x2="520" y2="220" /><line x1="0" y1="300" x2="520" y2="300" />
+          <line x1="104" y1="0" x2="104" y2="360" /><line x1="208" y1="0" x2="208" y2="360" />
+          <line x1="312" y1="0" x2="312" y2="360" /><line x1="416" y1="0" x2="416" y2="360" />
+        </g>
+        <!-- rota que termina no nada -->
+        <path class="route" d="M20 320 C 90 300, 120 230, 190 222 S 270 180, 300 150" />
+        <text class="q" x="318" y="138">?</text>
+        <text class="lbl" x="150" y="340">rota original</text>
+
+        <path class="wave w1" d="M0 268 Q 32 256 64 268 T 128 268 T 192 268 T 256 268 T 320 268 T 384 268 T 448 268 T 512 268 T 576 268" />
+        <path class="wave w2" d="M0 292 Q 32 280 64 292 T 128 292 T 192 292 T 256 292 T 320 292 T 384 292 T 448 292 T 512 292 T 576 292" />
+
+        <g transform="translate(420 262)">
+          <g class="boat">
+            <path d="M-30 0 H30 L20 16 H-20 Z" />
+            <path d="M0 0 V-46 L26 -10 H0 Z" />
+            <path d="M-3 -46 H3 V0 H-3 Z" />
+          </g>
+        </g>
+        <g transform="translate(360 276)">
+          <g class="lifebuoy">
+            <circle r="9" stroke-width="5" stroke-dasharray="7 7" />
+          </g>
+        </g>
+        <text class="lbl" x="420" y="320">você está aqui</text>
+      </svg>
+    </main>
+
+    <footer class="lost-foot">
+      <span>Lat ?? · Long ??</span>
+      <span>Diário de bordo · B. P. Dutra</span>
+    </footer>
+  </div>
+</body>
+</html>
