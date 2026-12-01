@@ -1358,3 +1358,13 @@ html.no-intro .intro { display: none; }
   .band-track { animation: none; }
   .caret { animation: none; }
 }
+
+/* link escrito por cima das páginas ilustradas */
+.img-link {
+  position: absolute; z-index: 3; display: flex; align-items: center; gap: 6px;
+  font-family: 'IM Fell English SC', 'IM Fell English', serif; font-size: clamp(12px, 1.25vw, 16px); letter-spacing: .1em;
+  color: #8a3324; text-shadow: 0 0 6px rgba(240, 215, 160, .7);
+}
+.img-link::after { content: ''; position: absolute; left: 0; right: 30%; bottom: 18%; height: 1px; background: currentColor; opacity: .7; }
+.img-link:hover { color: #5a1a14; }
+@media (max-width: 760px) { .img-link { left: 12% !important; top: 86% !important; width: auto !important; } }
