@@ -15,8 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+English+SC&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=mono33" />
-  <script>try{if(localStorage.getItem('bpd-intro')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.add('no-intro')}catch(e){}</script>
+  <link rel="stylesheet" href="css/style.css?v=site5" />
 </head>
 <body>
 
@@ -125,15 +124,19 @@
   <header class="nav" id="nav">
     <a href="#topo" class="nav-brand"><span class="nav-mark">[…]</span> Bernardo D.</a>
     <nav class="nav-links" id="navLinks" aria-label="Seções">
-      <a href="#topo">Início</a>
-      <a href="#sobre">Sobre</a>
-      <a href="#projetos">Projetos</a>
-      <a href="#metodo">Método</a>
-      <a href="#experiencia">Experiência</a>
-      <a href="#legado">Legado</a>
-      <a href="#contato">Contato</a>
-      <a href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener">Currículo</a>
+      <a href="#topo" data-i18n="nav.home">Início</a>
+      <a href="#sobre" data-i18n="nav.about">Sobre</a>
+      <a href="#projetos" data-i18n="nav.projects">Projetos</a>
+      <a href="#metodo" data-i18n="nav.method">Método</a>
+      <a href="#experiencia" data-i18n="nav.exp">Experiência</a>
+      <a href="#legado" data-i18n="nav.legacy">Legado</a>
+      <a href="#contato" data-i18n="nav.contact">Contato</a>
+      <a href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">Currículo</a>
     </nav>
+    <div class="lang-switch" role="group" aria-label="Idioma / Language">
+      <button type="button" data-lang="pt" aria-pressed="true" lang="pt-BR">PT</button>
+      <button type="button" data-lang="en" aria-pressed="false" lang="en">EN</button>
+    </div>
     <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navLinks">Menu</button>
   </header>
 
@@ -142,12 +145,14 @@
     <!-- HERO -->
     <section class="hero" id="topo">
       <div class="hero-copy">
-        <p class="hero-kicker">[ Dev full stack · Rio de Janeiro ]</p>
-        <h1 class="hero-head">Eu dou <span class="strike">manutenção</span><br />futuro a sistemas<br />legados.<span class="caret" aria-hidden="true"></span></h1>
-        <p class="hero-story">Sou Bernardo, desenvolvedor full stack na Bradesco Seguros. Migro módulos legados de Java EJB para Spring Boot e Angular, um por vez, sem perder um dado no caminho, até o sistema velho virar outro por dentro.</p>
+        <p class="hero-kicker" data-i18n="hero.kicker">[ Dev full stack · Rio de Janeiro ]</p>
+        <h1 class="hero-head" data-i18n="hero.head">Eu dou <span class="strike">manutenção</span><br />futuro a sistemas<br />legados.<span class="caret" aria-hidden="true"></span></h1>
+        <p class="hero-story" data-i18n="hero.story">Sou Bernardo, desenvolvedor full stack na Bradesco Seguros. Migro módulos legados de Java EJB para Spring Boot e Angular, um por vez, sem perder um dado no caminho, até o sistema velho virar outro por dentro.</p>
+        <p class="hero-meta" data-i18n="hero.meta">Java · Spring Boot · Angular · SQL · Python</p>
         <div class="hero-actions">
-          <a class="btn-tag" href="#sobre">Minha história <span aria-hidden="true">→</span></a>
-          <a class="btn-link" href="#contato">Falar comigo</a>
+          <a class="btn-tag" href="#projetos" data-i18n="hero.cta">Ver projetos <span aria-hidden="true">↓</span></a>
+          <a class="btn-link" href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener" data-i18n="hero.cv">Currículo (PDF)</a>
+          <a class="btn-link" href="#contato" data-i18n="hero.talk">Falar comigo</a>
         </div>
       </div>
 
@@ -158,38 +163,38 @@
       </figure>
 
       <div class="hero-strip">
-        <span>Fig. 01 — o dev, meio compilado</span>
-        <span>De dia: Bradesco Seguros · À noite: agentes de IA</span>
-        <span>ADS · Estácio · 2027</span>
+        <span data-i18n="hero.fig">Fig. 01 — o dev, meio compilado</span>
+        <span data-i18n="hero.day">De dia: Bradesco Seguros · À noite: agentes de IA</span>
+        <span data-i18n="hero.edu">ADS · Estácio · 2027</span>
       </div>
     </section>
 
     <!-- SOBRE -->
     <section class="section about" id="sobre">
       <div class="about-grid">
-        <h2 class="big reveal">Problema real primeiro.<br />Código depois.</h2>
+        <h2 class="big reveal" data-i18n="about.h">Problema real primeiro.<br />Código depois.</h2>
         <div class="about-text reveal">
-          <p>
+          <p data-i18n="about.p1">
             Sou Bernardo Pereira Dutra, desenvolvedor <em>full stack</em> no Rio de Janeiro, com cerca de 2 anos na área de tecnologia.
             Hoje estou na <em>Bradesco Seguros</em> como estagiário de desenvolvimento full stack, modernizando o sistema jurídico:
             migro módulos legados em Java EJB para Spring Boot no back-end e Angular no front-end.
           </p>
-          <p>
+          <p data-i18n="about.p2">
             No dia a dia refatoro legado com POO, Design Patterns e DRY, crio componentes reutilizáveis, levo módulos para
             micro-frontends, escrevo cenários de teste e queries SQL para relatórios críticos em produção, sempre perto dos Product Owners.
           </p>
-          <p>
+          <p data-i18n="about.p3">
             Antes, na Empresa de Navegação Elcano, aprendi na prática o que é trabalhar com sistemas reais. Também estudo IA aplicada
             ao desenvolvimento para entregar com mais qualidade e agilidade. Curso Análise e Desenvolvimento de Sistemas na Estácio,
             com conclusão em junho de 2027.
           </p>
           <dl class="facts">
-            <div><dt>Stack principal</dt><dd>Java, Spring Boot, Angular</dd></div>
-            <div><dt>Arquitetura</dt><dd>POO, Design Patterns, DRY, micro-frontends</dd></div>
-            <div><dt>Dados</dt><dd>PostgreSQL, MySQL, Dbeaver</dd></div>
-            <div><dt>Também uso</dt><dd>Python, JIRA, Scrapy, Git, cloud (inicial)</dd></div>
-            <div><dt>IA aplicada</dt><dd>Assistentes de código, engenharia de prompt, agentes</dd></div>
-            <div><dt>Idiomas</dt><dd>Português nativo, inglês avançado, espanhol básico</dd></div>
+            <div><dt data-i18n="facts.stack.t">Stack principal</dt><dd data-i18n="facts.stack.d">Java, Spring Boot, Angular</dd></div>
+            <div><dt data-i18n="facts.arch.t">Arquitetura</dt><dd data-i18n="facts.arch.d">POO, Design Patterns, DRY, micro-frontends</dd></div>
+            <div><dt data-i18n="facts.data.t">Dados</dt><dd data-i18n="facts.data.d">PostgreSQL, MySQL, Dbeaver</dd></div>
+            <div><dt data-i18n="facts.also.t">Também uso</dt><dd data-i18n="facts.also.d">Python, JIRA, Scrapy, Git, cloud (inicial)</dd></div>
+            <div><dt data-i18n="facts.ai.t">IA aplicada</dt><dd data-i18n="facts.ai.d">Assistentes de código, engenharia de prompt, agentes</dd></div>
+            <div><dt data-i18n="facts.lang.t">Idiomas</dt><dd data-i18n="facts.lang.d">Português nativo, inglês avançado, espanhol básico</dd></div>
           </dl>
 
         </div>
@@ -199,10 +204,80 @@
     <!-- OUTROS PROJETOS -->
     <section class="section" id="projetos">
       <div class="head">
-        <h2 class="big reveal"><em>Projetos</em></h2>
-        <p class="head-note reveal">Diário de bordo.<br />Passe a página.</p>
+        <h2 class="big reveal" data-i18n="proj.h"><em>Projetos</em></h2>
+        <p class="head-note reveal" data-i18n="proj.note">Diário de bordo.<br />Passe a página.</p>
       </div>
 
+      <div class="view-toggle reveal" role="tablist" aria-label="Como ver os projetos">
+        <button type="button" role="tab" aria-selected="true" data-view="book" data-i18n="proj.viewBook">Diário de bordo</button>
+        <button type="button" role="tab" aria-selected="false" data-view="list" data-i18n="proj.viewList">Lista rápida</button>
+      </div>
+
+      <div class="view view-list" id="viewList" hidden>
+        <ul class="proj-list">
+          <li class="pc pc-feature">
+            <p class="pc-top"><span class="pc-num">I</span><span class="pc-date" data-i18n="date.mar26">mar 2026</span><span class="pc-tag" data-i18n="proj.tag.destaque">Em destaque</span></p>
+            <h3 class="pc-title">Agente executor</h3>
+            <p class="pc-desc" data-i18n="proj.agent.desc">Sistema multi-agente: você descreve um problema em linguagem natural e um agente raiz decide quais especialistas acionar (busca na web, código, arquivos, terminal) até resolver.</p>
+            <p class="pc-res" data-i18n="proj.agent.res">Executa o código que gera em subprocess isolado e itera a partir dos erros.</p>
+            <ul class="pc-stack"><li>Python</li><li>Google ADK</li><li>Gemini 2.5 Flash</li></ul>
+            <p class="pc-links">
+              <a href="https://github.com/bernardop-d/agent-executor-codigo" target="_blank" rel="noopener" data-i18n="proj.code">Código no GitHub <span aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+          <li class="pc">
+            <p class="pc-top"><span class="pc-num">01</span><span class="pc-date" data-i18n="date.sepnov25">set – nov 2025</span><span class="pc-tag" data-i18n="proj.tag.freela">Freela</span></p>
+            <h3 class="pc-title">Hércules Festas</h3>
+            <p class="pc-desc" data-i18n="proj.hercules.desc">Pedidos, estoque e confirmação automática por WhatsApp para uma locadora de festas que anotava tudo em papel. Entregue do zero.</p>
+            <p class="pc-res" data-i18n="proj.hercules.res">80% do trabalho manual eliminado e o dobro de atendimentos na alta temporada.</p>
+            <ul class="pc-stack"><li>Python</li><li>SQLite</li><li>WhatsApp API</li></ul>
+            <p class="pc-links">
+              <a href="https://github.com/bernardop-d/Hercules-festas.v3" target="_blank" rel="noopener" data-i18n="proj.code">Código no GitHub <span aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+          <li class="pc">
+            <p class="pc-top"><span class="pc-num">02</span><span class="pc-date" data-i18n="date.feb26">fev 2026</span></p>
+            <h3 class="pc-title">Gestão de loja</h3>
+            <p class="pc-desc" data-i18n="proj.loja.desc">Gestão de loja via terminal em Java puro: produtos, vendas e controle de estoque com JDBC, padrão DAO e MySQL. Sem frameworks, para entender cada camada.</p>
+            <ul class="pc-stack"><li>Java 21</li><li>JDBC</li><li>MySQL</li></ul>
+            <p class="pc-links">
+              <a href="https://github.com/bernardop-d/gestao-loja-java-mysql" target="_blank" rel="noopener" data-i18n="proj.code">Código no GitHub <span aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+          <li class="pc">
+            <p class="pc-top"><span class="pc-num">03</span><span class="pc-date" data-i18n="date.feb26">fev 2026</span></p>
+            <h3 class="pc-title">Bot de vagas</h3>
+            <p class="pc-desc" data-i18n="proj.bot.desc">API REST que varre o LinkedIn, filtra vagas por regime de trabalho e exporta CSV validado com Pydantic.</p>
+            <ul class="pc-stack"><li>Python</li><li>FastAPI</li><li>Selenium</li><li>Pydantic</li></ul>
+            <p class="pc-links">
+              <a href="https://github.com/bernardop-d/linkedin-job-scraper" target="_blank" rel="noopener" data-i18n="proj.code">Código no GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://bernardop-d.github.io/linkedin-job-scraper/" target="_blank" rel="noopener" data-i18n="proj.live">Ver ao vivo <span aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+          <li class="pc">
+            <p class="pc-top"><span class="pc-num">04</span><span class="pc-date" data-i18n="date.mar26">mar 2026</span></p>
+            <h3 class="pc-title">Professora Anna</h3>
+            <p class="pc-desc" data-i18n="proj.anna.desc">Assistente de terminal que revisa código Java e Python, aponta erros comuns e explica conceitos para quem está começando.</p>
+            <ul class="pc-stack"><li>Java</li><li>POO</li><li>JUnit 5</li></ul>
+            <p class="pc-links">
+              <a href="https://github.com/bernardop-d/codigo-chatbot" target="_blank" rel="noopener" data-i18n="proj.code">Código no GitHub <span aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+          <li class="pc">
+            <p class="pc-top"><span class="pc-num">05</span><span class="pc-date" data-i18n="date.mar26">mar 2026</span></p>
+            <h3 class="pc-title">Blog Tech IA</h3>
+            <p class="pc-desc" data-i18n="proj.blog.desc">Blog que se publica sozinho: um script Python gera os posts e o CI/CD coloca no ar.</p>
+            <ul class="pc-stack"><li>Python</li><li>Jekyll</li><li>GitHub Actions</li></ul>
+            <p class="pc-links">
+              <a href="https://github.com/bernardop-d/blog-tech-IA-main" target="_blank" rel="noopener" data-i18n="proj.code">Código no GitHub <span aria-hidden="true">↗</span></a>
+              <a href="https://bernardop-d.github.io/blog-tech-IA-main/" target="_blank" rel="noopener" data-i18n="proj.live">Ver ao vivo <span aria-hidden="true">↗</span></a>
+            </p>
+          </li>
+        </ul>
+      </div>
+
+      <div class="view view-book" id="viewBook">
+      <p class="book-lang-note" data-i18n="proj.bookNote"></p>
       <div class="book-stage" id="bookStage">
         <div class="book" id="book" tabindex="0" role="region" aria-roledescription="livro" aria-label="Diário de bordo com meus projetos. Use as setas do teclado ou clique na página para virar.">
           <span class="edge edge-l" aria-hidden="true"></span>
@@ -294,7 +369,7 @@
                 <p class="pg-run">Entrada Nº 01 — Hércules Festas</p>
                 <h4 class="pg-mtitle">Hércules Festas</h4>
                 <table class="log">
-                  <tr><th scope="row">Data</th><td>set – nov 2025</td></tr>
+                  <tr><th scope="row">Data</th><td data-i18n="doc.43">set – nov 2025</td></tr>
                   <tr><th scope="row">Porto</th><td>Freela · locadora de festas</td></tr>
                   <tr><th scope="row">Rota</th><td>Python · SQLite · WhatsApp API</td></tr>
                 </table>
@@ -325,10 +400,10 @@
                 <table class="log">
                   <tr><th scope="row">Data</th><td>fev 2026</td></tr>
                   <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
-                  <tr><th scope="row">Rota</th><td>Java · Spring Boot 3 · MySQL</td></tr>
+                  <tr><th scope="row">Rota</th><td>Java 21 · JDBC · MySQL</td></tr>
                 </table>
                 <p class="pg-label">Registro</p>
-                <p class="pg-desc">Estoque e vendas em camadas, com Bean Validation, transações e BigDecimal para valores.</p>
+                <p class="pg-desc">Gestão de loja via terminal em Java puro: produtos, vendas e controle de estoque com JDBC, padrão DAO e MySQL. Sem frameworks, para entender cada camada.</p>
                 <a class="pg-link" href="https://github.com/bernardop-d/gestao-loja-java-mysql" target="_blank" rel="noopener">Ver no GitHub <span aria-hidden="true">→</span></a>
                 <span class="pg-folio">11</span>
               </div>
@@ -377,7 +452,7 @@
                 <p class="pg-run">Entrada Nº 04 — Professora Anna</p>
                 <h4 class="pg-mtitle">Professora Anna</h4>
                 <table class="log">
-                  <tr><th scope="row">Data</th><td>mar 2026</td></tr>
+                  <tr><th scope="row">Data</th><td data-i18n="doc.25">mar 2026</td></tr>
                   <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
                   <tr><th scope="row">Rota</th><td>Java · POO · Terminal</td></tr>
                 </table>
@@ -404,7 +479,7 @@
                 <p class="pg-run">Entrada Nº 05 — Blog Tech IA</p>
                 <h4 class="pg-mtitle">Blog Tech IA</h4>
                 <table class="log">
-                  <tr><th scope="row">Data</th><td>mar 2026</td></tr>
+                  <tr><th scope="row">Data</th><td data-i18n="doc.25">mar 2026</td></tr>
                   <tr><th scope="row">Porto</th><td>Projeto pessoal</td></tr>
                   <tr><th scope="row">Rota</th><td>Python · Jekyll · GitHub Actions</td></tr>
                 </table>
@@ -430,31 +505,32 @@
         <span class="book-count" id="bookCount" aria-live="polite">[ clique para abrir ]</span>
         <button type="button" data-book="next" aria-label="Próxima página">Próxima →</button>
       </div>
+      </div>
     </section>
 
     <!-- MÉTODO -->
     <section class="section" id="metodo">
       <div class="head">
-        <h2 class="big reveal">Como eu <em>trabalho</em></h2>
-        <p class="head-note reveal">Antes de subir código,<br />eu me pergunto:</p>
+        <h2 class="big reveal" data-i18n="method.h">Como eu <em>trabalho</em></h2>
+        <p class="head-note reveal" data-i18n="method.note">Antes de subir código,<br />eu me pergunto:</p>
       </div>
 
       <div class="method">
         <div class="method-row reveal">
-          <h3 class="method-q">Resolve um problema real?</h3>
-          <p class="method-a">Código bonito que não muda a vida de ninguém é hobby. Começo pela dor, não pela stack.</p>
+          <h3 class="method-q" data-i18n="method.q0">Resolve um problema real?</h3>
+          <p class="method-a" data-i18n="method.a0">Código bonito que não muda a vida de ninguém é hobby. Começo pela dor, não pela stack.</p>
         </div>
         <div class="method-row reveal">
-          <h3 class="method-q">Alguém mantém isso depois de mim?</h3>
-          <p class="method-a">POO, Design Patterns e DRY existem pra isso. Prefiro o óbvio legível ao esperto ilegível.</p>
+          <h3 class="method-q" data-i18n="method.q1">Alguém mantém isso depois de mim?</h3>
+          <p class="method-a" data-i18n="method.a1">POO, Design Patterns e DRY existem pra isso. Prefiro o óbvio legível ao esperto ilegível.</p>
         </div>
         <div class="method-row reveal">
-          <h3 class="method-q">Os dados continuam íntegros?</h3>
-          <p class="method-a">Migrando legado ou escrevendo SQL em produção, o dado certo vale mais que a entrega rápida.</p>
+          <h3 class="method-q" data-i18n="method.q2">Os dados continuam íntegros?</h3>
+          <p class="method-a" data-i18n="method.a2">Migrando legado ou escrevendo SQL em produção, o dado certo vale mais que a entrega rápida.</p>
         </div>
         <div class="method-row reveal">
-          <h3 class="method-q">Dá pra automatizar?</h3>
-          <p class="method-a">Se a máquina pode fazer, a máquina faz. Já transformei horas de trabalho manual em minutos mais de uma vez.</p>
+          <h3 class="method-q" data-i18n="method.q3">Dá pra automatizar?</h3>
+          <p class="method-a" data-i18n="method.a3">Se a máquina pode fazer, a máquina faz. Já transformei horas de trabalho manual em minutos mais de uma vez.</p>
         </div>
       </div>
     </section>
@@ -462,8 +538,8 @@
     <!-- EXPERIÊNCIA -->
     <section class="section" id="experiencia">
       <div class="head">
-        <h2 class="big reveal">Experiência</h2>
-        <p class="head-note reveal">Do porto atual até a partida.<br />Cada porto, no papel dele.</p>
+        <h2 class="big reveal" data-i18n="exp.h">Experiência</h2>
+        <p class="head-note reveal" data-i18n="exp.note">Do porto atual até a partida.<br />Cada porto, no papel dele.</p>
       </div>
 
       <div class="voyage" id="voyage">
@@ -471,154 +547,154 @@
           <span class="voy-progress"></span>
           <span class="voy-ship"><svg class="voy-ship-ic" viewBox="-14 -20 28 30" aria-hidden="true"><path d="M-11 0 H11 L7 7 H-7 Z"/><path d="M0 0 V-16 L9 -4 H0 Z"/></svg></span>
         </div>
-        <p class="voy-start" aria-hidden="true">[ hoje ]</p>
+        <p class="voy-start" aria-hidden="true" data-i18n="exp.today">[ hoje ]</p>
 
         <div class="stop stop-left stop-now reveal">
           <div class="stop-port" aria-hidden="true">
             <span class="stop-dot"></span>
-            <p><span>jun 2026</span>Bradesco Seguros</p>
+            <p data-i18n="exp.port.b"><span>jun 2026</span>Bradesco Seguros</p>
           </div>
 <article class="doc doc-apolice">
           <header class="doc-head">
             <div>
-              <p class="doc-type">Apólice de seguro</p>
+              <p class="doc-type" data-i18n="doc.0">Apólice de seguro</p>
               <h3 class="doc-title">Bradesco Seguros</h3>
             </div>
-            <p class="doc-num">Nº 2026/001<br /><span>Ramo: sistemas legados</span></p>
+            <p class="doc-num">Nº 2026/001<br /><span data-i18n="doc.3">Ramo: sistemas legados</span></p>
           </header>
           <div class="doc-big">
             <p class="doc-big-n">EJB → Spring</p>
-            <p class="doc-big-l">módulos legados migrando para Spring Boot + Angular</p>
+            <p class="doc-big-l" data-i18n="doc.5">módulos legados migrando para Spring Boot + Angular</p>
           </div>
           <table class="doc-fields">
-            <tr><th scope="row">Segurado</th><td>Sistema jurídico (legado em Java EJB)</td></tr>
-            <tr><th scope="row">Responsável</th><td>B. P. Dutra · Desenvolvedor full stack, estágio</td></tr>
-            <tr><th scope="row">Vigência</th><td>jun 2026 – atual</td></tr>
-            <tr><th scope="row">Cobertura</th><td>Java EJB → Spring Boot + Angular, micro-frontends, SQL em produção</td></tr>
-            <tr><th scope="row">Franquia</th><td>Integridade dos dados entre o legado e o novo sistema</td></tr>
+            <tr><th scope="row" data-i18n="doc.9">Segurado</th><td data-i18n="doc.10">Sistema jurídico (legado em Java EJB)</td></tr>
+            <tr><th scope="row" data-i18n="doc.11">Responsável</th><td data-i18n="doc.12">B. P. Dutra · Desenvolvedor full stack, estágio</td></tr>
+            <tr><th scope="row" data-i18n="doc.13">Vigência</th><td data-i18n="doc.14">jun 2026 – atual</td></tr>
+            <tr><th scope="row" data-i18n="doc.15">Cobertura</th><td data-i18n="doc.16">Java EJB → Spring Boot + Angular, micro-frontends, SQL em produção</td></tr>
+            <tr><th scope="row" data-i18n="doc.17">Franquia</th><td data-i18n="doc.18">Integridade dos dados entre o legado e o novo sistema</td></tr>
           </table>
-          <p class="doc-sub">Condições gerais</p>
+          <p class="doc-sub" data-i18n="doc.19">Condições gerais</p>
           <ol class="doc-clauses">
-            <li>Modernização do sistema jurídico: migração de módulos legados em Java EJB para Spring Boot e Angular, com foco em manutenibilidade e integridade dos dados.</li>
-            <li>Refatoração de legado com POO, Design Patterns e DRY, usando classes abstratas e componentes reutilizáveis que reduzem duplicação.</li>
-            <li>Desacoplamento de módulos da aplicação principal em micro-frontends, para cada módulo evoluir de forma independente.</li>
-            <li>Funcionalidades e correções em Spring Boot e Angular, mantendo os dados consistentes entre o legado e o novo sistema.</li>
-            <li>Validação de requisitos direto com os Product Owners da área jurídica e cenários de teste junto com QAs e devs.</li>
-            <li>Queries SQL complexas para relatórios críticos, seguindo o fluxo de aprovação que protege a segurança e a performance do banco.</li>
+            <li data-i18n="doc.cl0">Modernização do sistema jurídico: migração de módulos legados em Java EJB para Spring Boot e Angular, com foco em manutenibilidade e integridade dos dados.</li>
+            <li data-i18n="doc.cl1">Refatoração de legado com POO, Design Patterns e DRY, usando classes abstratas e componentes reutilizáveis que reduzem duplicação.</li>
+            <li data-i18n="doc.cl2">Desacoplamento de módulos da aplicação principal em micro-frontends, para cada módulo evoluir de forma independente.</li>
+            <li data-i18n="doc.cl3">Funcionalidades e correções em Spring Boot e Angular, mantendo os dados consistentes entre o legado e o novo sistema.</li>
+            <li data-i18n="doc.cl4">Validação de requisitos direto com os Product Owners da área jurídica e cenários de teste junto com QAs e devs.</li>
+            <li data-i18n="doc.cl5">Queries SQL complexas para relatórios críticos, seguindo o fluxo de aprovação que protege a segurança e a performance do banco.</li>
           </ol>
           <footer class="doc-foot">
             <span class="doc-sign">B. P. Dutra</span>
-            <span class="doc-stamp" aria-hidden="true">Vigente</span>
+            <span class="doc-stamp" aria-hidden="true" data-i18n="doc.52">Vigente</span>
           </footer>
         </article>
           <figure class="stop-art">
             <canvas data-illus="umbrella" width="200" height="200" aria-hidden="true"></canvas>
-            <figcaption>Fig. 02 — legado protegido da chuva</figcaption>
+            <figcaption data-i18n="exp.fig.b">Fig. 02 — legado protegido da chuva</figcaption>
           </figure>
         </div>
 
         <div class="stop stop-right reveal">
           <div class="stop-port" aria-hidden="true">
             <span class="stop-dot"></span>
-            <p><span>set 2025</span>Hércules Festas</p>
+            <p data-i18n="exp.port.h"><span>set 2025</span>Hércules Festas</p>
           </div>
 <article class="doc doc-nota">
           <header class="doc-head">
             <div>
-              <p class="doc-type">Nota de pedido</p>
+              <p class="doc-type" data-i18n="doc.2">Nota de pedido</p>
               <h3 class="doc-title">Hércules Festas</h3>
             </div>
             <p class="doc-num">Pedido 001<br /><span>Freela</span></p>
           </header>
           <div class="doc-big">
             <p class="doc-big-n">−80%</p>
-            <p class="doc-big-l">de trabalho manual · 2× atendimentos na alta temporada</p>
+            <p class="doc-big-l" data-i18n="doc.8">de trabalho manual · 2× atendimentos na alta temporada</p>
           </div>
           <table class="doc-fields">
-            <tr><th scope="row">Cliente</th><td>Locadora de artigos para festas que anotava pedidos em papel</td></tr>
-            <tr><th scope="row">Fornecedor</th><td>B. P. Dutra · Desenvolvedor back-end</td></tr>
-            <tr><th scope="row">Prazo</th><td>set – nov 2025</td></tr>
+            <tr><th scope="row" data-i18n="doc.38">Cliente</th><td data-i18n="doc.39">Locadora de artigos para festas que anotava pedidos em papel</td></tr>
+            <tr><th scope="row" data-i18n="doc.40">Fornecedor</th><td data-i18n="doc.41">B. P. Dutra · Desenvolvedor back-end</td></tr>
+            <tr><th scope="row" data-i18n="doc.42">Prazo</th><td data-i18n="doc.43">set – nov 2025</td></tr>
           </table>
-          <p class="doc-sub">Itens</p>
+          <p class="doc-sub" data-i18n="doc.44">Itens</p>
           <table class="doc-cargo">
-            <thead><tr><th scope="col">Item</th><th scope="col">Qtd.</th></tr></thead>
+            <thead><tr><th scope="col" data-i18n="doc.45">Item</th><th scope="col" data-i18n="doc.28">Qtd.</th></tr></thead>
             <tbody>
-              <tr><td>Sistema web do zero</td><td>1</td></tr>
-              <tr><td>Back-end em Python (HTTP da Standard Library)</td><td>1</td></tr>
-              <tr><td>Banco de dados modelado do zero</td><td>1</td></tr>
-              <tr><td>Integração com WhatsApp para confirmar pedidos</td><td>1</td></tr>
+              <tr><td data-i18n="doc.46">Sistema web do zero</td><td>1</td></tr>
+              <tr><td data-i18n="doc.47">Back-end em Python (HTTP da Standard Library)</td><td>1</td></tr>
+              <tr><td data-i18n="doc.48">Banco de dados modelado do zero</td><td>1</td></tr>
+              <tr><td data-i18n="doc.49">Integração com WhatsApp para confirmar pedidos</td><td>1</td></tr>
             </tbody>
             <tfoot>
-              <tr><th scope="row">Total</th><td>−80% de trabalho manual · 2× atendimentos na alta temporada</td></tr>
+              <tr><th scope="row" data-i18n="doc.50">Total</th><td data-i18n="doc.51">−80% de trabalho manual · 2× atendimentos na alta temporada</td></tr>
             </tfoot>
           </table>
           <footer class="doc-foot">
             <span class="doc-sign">B. P. Dutra</span>
-            <span class="doc-stamp" aria-hidden="true">Entregue</span>
+            <span class="doc-stamp" aria-hidden="true" data-i18n="doc.54">Entregue</span>
           </footer>
         </article>
           <figure class="stop-art">
             <canvas data-illus="balloons" width="200" height="200" aria-hidden="true"></canvas>
-            <figcaption>Fig. 03 — a festa sai do papel</figcaption>
+            <figcaption data-i18n="exp.fig.h">Fig. 03 — a festa sai do papel</figcaption>
           </figure>
         </div>
 
         <div class="stop stop-left reveal">
           <div class="stop-port" aria-hidden="true">
             <span class="stop-dot"></span>
-            <p><span>set 2024</span>Navegação Elcano</p>
+            <p data-i18n="exp.port.e"><span>set 2024</span>Navegação Elcano</p>
           </div>
 <article class="doc doc-embarque">
           <header class="doc-head">
             <div>
-              <p class="doc-type">Conhecimento de embarque</p>
+              <p class="doc-type" data-i18n="doc.1">Conhecimento de embarque</p>
               <h3 class="doc-title">Navegação Elcano</h3>
             </div>
-            <p class="doc-num">B/L 2024-11<br /><span>Frota: 11 navios</span></p>
+            <p class="doc-num">B/L 2024-11<br /><span data-i18n="doc.4">Frota: 11 navios</span></p>
           </header>
           <div class="doc-big">
-            <p class="doc-big-n">horas → 30 min</p>
-            <p class="doc-big-l">processamento de arquivos da frota, com scripts Batch</p>
+            <p class="doc-big-n" data-i18n="doc.6">horas → 30 min</p>
+            <p class="doc-big-l" data-i18n="doc.7">processamento de arquivos da frota, com scripts Batch</p>
           </div>
           <table class="doc-fields">
-            <tr><th scope="row">Tripulante</th><td>B. P. Dutra · Auxiliar técnico, jovem aprendiz</td></tr>
-            <tr><th scope="row">Embarque</th><td>set 2024</td></tr>
-            <tr><th scope="row">Desembarque</th><td>mar 2026</td></tr>
+            <tr><th scope="row" data-i18n="doc.20">Tripulante</th><td data-i18n="doc.21">B. P. Dutra · Auxiliar técnico, jovem aprendiz</td></tr>
+            <tr><th scope="row" data-i18n="doc.22">Embarque</th><td data-i18n="doc.23">set 2024</td></tr>
+            <tr><th scope="row" data-i18n="doc.24">Desembarque</th><td data-i18n="doc.25">mar 2026</td></tr>
           </table>
-          <p class="doc-sub">Carga declarada</p>
+          <p class="doc-sub" data-i18n="doc.26">Carga declarada</p>
           <table class="doc-cargo">
-            <thead><tr><th scope="col">Descrição</th><th scope="col">Qtd.</th></tr></thead>
+            <thead><tr><th scope="col" data-i18n="doc.27">Descrição</th><th scope="col" data-i18n="doc.28">Qtd.</th></tr></thead>
             <tbody>
-              <tr><td>Suporte técnico e operacional da frota</td><td>11 navios</td></tr>
-              <tr><td>Scripts Batch no processamento de arquivos da frota, eliminando falhas recorrentes</td><td>horas → 30 min</td></tr>
-              <tr><td>Queries SQL diárias para análise, correção de inconsistências e integridade dos dados</td><td>diário</td></tr>
-              <tr><td>Testes funcionais em aplicativos internos críticos, antes de irem para produção</td><td>3 apps</td></tr>
-              <tr><td>Suporte remoto às embarcações (RDC Manager) e planos de manutenção (AMOS)</td><td>—</td></tr>
+              <tr><td data-i18n="doc.29">Suporte técnico e operacional da frota</td><td data-i18n="doc.30">11 navios</td></tr>
+              <tr><td data-i18n="doc.31">Scripts Batch no processamento de arquivos da frota, eliminando falhas recorrentes</td><td data-i18n="doc.32">horas → 30 min</td></tr>
+              <tr><td data-i18n="doc.33">Queries SQL diárias para análise, correção de inconsistências e integridade dos dados</td><td data-i18n="doc.34">diário</td></tr>
+              <tr><td data-i18n="doc.35">Testes funcionais em aplicativos internos críticos, antes de irem para produção</td><td data-i18n="doc.36">3 apps</td></tr>
+              <tr><td data-i18n="doc.37">Suporte remoto às embarcações (RDC Manager) e planos de manutenção (AMOS)</td><td>—</td></tr>
             </tbody>
           </table>
           <footer class="doc-foot">
             <span class="doc-sign">B. P. Dutra</span>
-            <span class="doc-stamp" aria-hidden="true">Desembarcado</span>
+            <span class="doc-stamp" aria-hidden="true" data-i18n="doc.53">Desembarcado</span>
           </footer>
         </article>
           <figure class="stop-art">
             <canvas data-illus="ship" width="200" height="200" aria-hidden="true"></canvas>
-            <figcaption>Fig. 04 — onze navios, um terminal</figcaption>
+            <figcaption data-i18n="exp.fig.e">Fig. 04 — onze navios, um terminal</figcaption>
           </figure>
         </div>
 
-        <p class="voy-end">[ partida · Estácio, jul 2024 ]</p>
+        <p class="voy-end" data-i18n="exp.start">[ partida · Estácio, jul 2024 ]</p>
       </div>
 
       <div class="edu reveal" id="formacao">
-        <p class="edu-label">Formação e certificados</p>
+        <p class="edu-label" data-i18n="edu.h">Formação e certificados</p>
         <ul>
-          <li><strong>Análise e Desenvolvimento de Sistemas</strong> · Estácio · jul 2024 – jun 2027</li>
+          <li data-i18n="edu.ads"><strong>Análise e Desenvolvimento de Sistemas</strong> · Estácio · jul 2024 – jun 2027</li>
           <li><a href="https://www.dio.me/certificate/O3TLGN8W/share" target="_blank" rel="noopener">CI&amp;T · Do Prompt ao Agente ↗</a></li>
-          <li>Formação GitHub Certification</li>
-          <li>Proteção de software e segurança da IA</li>
+          <li data-i18n="edu.gh">Formação GitHub Certification</li>
+          <li data-i18n="edu.sec">Proteção de software e segurança da IA</li>
           <li><a href="https://www.netacad.com/certificates?issuanceId=284c087f-6dd0-4ea5-9035-5627525b3f57" target="_blank" rel="noopener">Introduction to Cybersecurity · Cisco ↗</a></li>
-          <li>Excelera · Excel e Análise de Dados</li>
+          <li data-i18n="edu.xl">Excelera · Excel e Análise de Dados</li>
           <li><a href="https://www.coursera.org/account/accomplishments/verify/BB1X168EYPRG" target="_blank" rel="noopener">Princípios de Desenvolvimento Ágil de Software · ITA ↗</a></li>
           <li><a href="https://www.dio.me/certificate/ZGPFVCL9/share" target="_blank" rel="noopener">Engenharia de Dados e ML · TOTVS + DIO · 61h ↗</a></li>
           <li><a href="https://www.cursoemvideo.com/validacao-de-certificado/?codigo=14309F-6573-7" target="_blank" rel="noopener">Banco de Dados MySQL · Curso em Vídeo ↗</a></li>
@@ -631,13 +707,13 @@
     <!-- ANTES / DEPOIS DO LEGADO -->
     <section class="section" id="legado">
       <div class="head">
-        <h2 class="big reveal">Do <em>legado</em><br />ao moderno</h2>
-        <p class="head-note reveal">Arraste para<br />migrar o código.</p>
+        <h2 class="big reveal" data-i18n="legacy.h">Do <em>legado</em><br />ao moderno</h2>
+        <p class="head-note reveal" data-i18n="legacy.note">Arraste para<br />migrar o código.</p>
       </div>
 
       <figure class="ba reveal" id="beforeAfter" style="--x: 50%">
         <div class="ba-pane ba-after" aria-label="Depois: Spring Boot">
-          <p class="ba-tag">Depois · Spring Boot</p>
+          <p class="ba-tag" data-i18n="legacy.after">Depois · Spring Boot</p>
 <pre><code><span class="k">@Service</span>
 <span class="k">@RequiredArgsConstructor</span>
 <span class="k">public class</span> ProcessoService {
@@ -653,7 +729,7 @@
 }</code></pre>
         </div>
         <div class="ba-pane ba-before" aria-label="Antes: Java EJB">
-          <p class="ba-tag">Antes · Java EJB</p>
+          <p class="ba-tag" data-i18n="legacy.before">Antes · Java EJB</p>
 <pre><code><span class="k">@Stateless</span>
 <span class="k">public class</span> ProcessoBean <span class="k">implements</span> ProcessoRemote {
 
@@ -670,60 +746,41 @@
         <span class="ba-handle" aria-hidden="true"><span>⟷</span></span>
         <input class="ba-range" type="range" min="0" max="100" value="50" aria-label="Arraste para comparar o código antes e depois da migração" />
       </figure>
-      <p class="ba-cap reveal">Exemplo ilustrativo escrito para o portfólio, não é código de cliente. Mostra o tipo de migração que faço: bean EJB com query em string vira serviço Spring com repositório tipado e DTO.</p>
+      <p class="ba-cap reveal" data-i18n="legacy.cap">Exemplo ilustrativo escrito para o portfólio, não é código de cliente. Mostra o tipo de migração que faço: bean EJB com query em string vira serviço Spring com repositório tipado e DTO.</p>
     </section>
 
-    <!-- FAIXA DE TEXTO -->
-    <section class="band" aria-label="Bernardo. Full stack. Spring Boot. Angular. Java. Do legado ao moderno. SQL. IA aplicada.">
-      <div class="band-row" aria-hidden="true">
-        <div class="band-track">
-          <span>Bernardo.</span><svg><use href="#i-star"/></svg>
-          <span>Full stack.</span><svg><use href="#i-star"/></svg>
-          <span>Spring Boot.</span><svg><use href="#i-star"/></svg>
-          <span>Angular.</span><svg><use href="#i-star"/></svg>
-        </div>
-      </div>
-      <div class="band-row reverse" aria-hidden="true">
-        <div class="band-track">
-          <span>Java.</span><svg><use href="#i-star"/></svg>
-          <span>Legado → moderno.</span><svg><use href="#i-star"/></svg>
-          <span>SQL.</span><svg><use href="#i-star"/></svg>
-          <span>IA aplicada.</span><svg><use href="#i-star"/></svg>
-        </div>
-      </div>
-    </section>
 
     <!-- CONTATO -->
     <section class="contact" id="contato">
-      <h2 class="contact-head reveal">Vamos <em>conversar</em>.</h2>
-      <p class="contact-kicker reveal">Mande um telegrama. Ele chega no meu e-mail.</p>
+      <h2 class="contact-head reveal" data-i18n="contact.h">Vamos <em>conversar</em>.</h2>
+      <p class="contact-kicker reveal" data-i18n="contact.k">Mande um telegrama. Ele chega no meu e-mail.</p>
 
       <form class="telegram reveal" id="telegram" novalidate>
         <header class="tg-head">
-          <span>Telegrama</span>
-          <span>Correio do portfólio · RJ</span>
+          <span data-i18n="tg.title">Telegrama</span>
+          <span data-i18n="tg.office">Correio do portfólio · RJ</span>
         </header>
         <div class="tg-row">
-          <label for="tgFrom">De</label>
-          <input id="tgFrom" name="from" type="text" autocomplete="name" placeholder="seu nome" maxlength="60" required />
+          <label for="tgFrom" data-i18n="tg.from">De</label>
+          <input id="tgFrom" name="from" type="text" autocomplete="name" placeholder="seu nome" data-i18n-ph="tg.ph.from" maxlength="60" required />
         </div>
         <div class="tg-row">
-          <label for="tgTo">Para</label>
+          <label for="tgTo" data-i18n="tg.to">Para</label>
           <span id="tgTo">Bernardo P. Dutra</span>
         </div>
         <div class="tg-row tg-msg">
-          <label for="tgText">Texto</label>
-          <textarea id="tgText" name="text" rows="4" placeholder="Olá, Bernardo. Vi seu diário de bordo." maxlength="600" required></textarea>
+          <label for="tgText" data-i18n="tg.text">Texto</label>
+          <textarea id="tgText" name="text" rows="4" placeholder="Olá, Bernardo. Vi seu diário de bordo." data-i18n-ph="tg.ph.text" maxlength="600" required></textarea>
         </div>
         <div class="tg-preview" aria-live="polite">
-          <p class="tg-preview-k">Como vai chegar</p>
+          <p class="tg-preview-k" data-i18n="tg.preview">Como vai chegar</p>
           <p class="tg-preview-t" id="tgPreview">OLÁ BERNARDO STOP VI SEU DIÁRIO DE BORDO STOP</p>
         </div>
         <footer class="tg-foot">
           <p class="tg-count" id="tgCount">0 palavras</p>
-          <button class="btn-tag" type="submit">Transmitir <span aria-hidden="true">→</span></button>
+          <button class="btn-tag" type="submit" data-i18n="tg.send">Transmitir <span aria-hidden="true">→</span></button>
         </footer>
-        <span class="tg-stamp" aria-hidden="true">Transmitido</span>
+        <span class="tg-stamp" aria-hidden="true" data-i18n="tg.sent">Transmitido</span>
       </form>
 
       <p class="contact-alt reveal">
@@ -741,31 +798,24 @@
       <div>
         <p>Bernardo P.D.</p>
         <p>© <span id="year">2026</span></p>
-        <p class="footer-hint">aperte <kbd>/</kbd> para abrir o terminal</p>
+        <p class="footer-hint" data-i18n="foot.hint">aperte <kbd>/</kbd> para abrir o terminal</p>
       </div>
       <ul>
         <li><a href="https://www.linkedin.com/in/bernardop-d" target="_blank" rel="noopener">LinkedIn</a></li>
         <li><a href="https://github.com/bernardop-d" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener">Currículo</a></li>
+        <li><a href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">Currículo</a></li>
       </ul>
       <ul class="footer-nav">
-        <li><a href="#topo">Início</a></li>
-        <li><a href="#sobre">Sobre</a></li>
-        <li><a href="#projetos">Projetos</a></li>
-        <li><a href="#contato">Contato</a></li>
+        <li><a href="#topo" data-i18n="nav.home">Início</a></li>
+        <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
+        <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
+        <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
       </ul>
     </div>
     <p class="footer-word" aria-hidden="true">Bernardo D.</p>
   </footer>
 
 
-  <!-- ABERTURA: máquina de escrever (só na primeira visita) -->
-  <div class="intro" id="intro" aria-hidden="true">
-    <div class="intro-sheet">
-      <p class="intro-line" id="introLine"></p>
-      <p class="intro-skip">clique para pular</p>
-    </div>
-  </div>
 
   <!-- TERMINAL ESCONDIDO: aperte / -->
   <div class="term" id="term" role="dialog" aria-modal="true" aria-label="Terminal" hidden>
@@ -782,6 +832,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=mono11"></script>
+  <script src="js/script.js?v=site2"></script>
 </body>
 </html>

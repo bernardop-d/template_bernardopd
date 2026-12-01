@@ -1368,3 +1368,80 @@ html.no-intro .intro { display: none; }
 .img-link::after { content: ''; position: absolute; left: 0; right: 30%; bottom: 18%; height: 1px; background: currentColor; opacity: .7; }
 .img-link:hover { color: #5a1a14; }
 @media (max-width: 760px) { .img-link { left: 12% !important; top: 86% !important; width: auto !important; } }
+
+/* ============================================================
+   MELHORIAS PARA QUEM CONTRATA
+   resumo no hero, lista rápida de projetos, idioma
+   ============================================================ */
+.hero-meta {
+  margin-top: 18px; font-size: 12px; letter-spacing: .14em; text-transform: uppercase; color: var(--fg);
+}
+.hero-meta::before { content: '[ '; color: var(--faint); } .hero-meta::after { content: ' ]'; color: var(--faint); }
+.hero-actions { gap: 24px; }
+
+/* alternância diário / lista */
+.view-toggle { display: inline-flex; margin: 0 0 clamp(26px, 3vw, 40px); border: 1px solid var(--line); }
+.view-toggle button {
+  padding: 10px 18px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted);
+  transition: background .25s, color .25s;
+}
+.view-toggle button[aria-selected="true"] { background: var(--fg); color: #000; }
+.view-toggle button:not([aria-selected="true"]):hover { color: var(--fg); }
+.view[hidden] { display: none; }
+
+/* lista rápida: cartões legíveis em 10 segundos */
+.proj-list { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 340px), 1fr)); gap: 1px; background: var(--line); border: 1px solid var(--line); }
+.pc { background: var(--bg); padding: clamp(20px, 2.2vw, 30px); display: flex; flex-direction: column; gap: 10px; }
+.pc-feature { grid-column: 1 / -1; }
+.pc-top { display: flex; align-items: baseline; gap: 12px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--faint); }
+.pc-num { color: var(--fg); }
+.pc-tag { margin-left: auto; padding: 3px 8px; border: 1px solid var(--fg); color: var(--fg); }
+.pc-title { font-weight: 400; font-size: clamp(24px, 2.4vw, 34px); letter-spacing: -.03em; line-height: 1.1; }
+.pc-desc { color: var(--muted); font-size: 14px; line-height: 1.7; max-width: 70ch; }
+.pc-res { font-size: 14px; line-height: 1.6; padding-left: 14px; border-left: 2px solid var(--fg); }
+.pc-stack { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 2px; }
+.pc-stack li { font-size: 10.5px; letter-spacing: .08em; text-transform: uppercase; padding: 4px 9px; border: 1px dashed var(--line); color: var(--muted); }
+.pc-links { margin-top: auto; padding-top: 8px; display: flex; flex-wrap: wrap; gap: 20px; }
+.pc-links a { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; border-bottom: 2px dotted var(--fg); padding-bottom: 2px; }
+.pc-links a:hover { color: var(--muted); border-color: var(--muted); }
+
+/* seletor de idioma no menu */
+.lang-switch { display: inline-flex; gap: 2px; margin-left: clamp(12px, 2vw, 24px); font-size: 11px; letter-spacing: .12em; }
+.lang-switch button { padding: 3px 6px; color: var(--faint); text-transform: uppercase; }
+.lang-switch button[aria-pressed="true"] { color: var(--fg); text-decoration: underline; text-underline-offset: 4px; }
+.book-lang-note { margin: -10px 0 20px; font-size: 12px; color: var(--faint); }
+
+/* código novo do slider encostado à direita: aparece conforme o divisor anda */
+.ba-after { display: flex; flex-direction: column; align-items: flex-end; }
+.ba-after pre { width: max-content; max-width: 100%; }
+
+html[lang="en"] .doc-clauses li::before { content: 'Clause ' counter(cl) ' — '; }
+.book-lang-note:empty { display: none; }
+.lang-switch { grid-column: 3; justify-self: end; }
+@media (max-width: 860px) {
+  .nav { grid-template-columns: auto 1fr auto auto; }
+  .lang-switch { grid-column: 3; margin-right: 14px; }
+  .nav-toggle { grid-column: 4; }
+}
+.proj-list { grid-template-columns: repeat(3, 1fr); }
+.pc-feature { grid-column: auto; }
+@media (max-width: 1100px) { .proj-list { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 680px) { .proj-list { grid-template-columns: 1fr; } }
+
+/* celular: nada pode passar da largura da tela */
+html { overflow-x: clip; }
+.contact, .voyage { overflow-x: clip; }      /* carimbos começam ampliados antes de "bater" */
+@media (max-width: 860px) {
+  .stop { grid-template-columns: minmax(0, 1fr); }
+  .stop .doc, .stop .stop-art { min-width: 0; max-width: 100%; }
+  .doc { padding: 20px 16px; }
+  .doc-fields th { width: 84px; }
+  .doc-cargo td:last-child, .doc-cargo th:last-child { white-space: normal; text-align: right; }
+  .doc-big-n { font-size: 30px; }
+  .doc-foot { flex-wrap: wrap; gap: 14px; }
+}
+@media (max-width: 760px) {
+  .pg-right .pg-link { margin-bottom: 52px; }
+  .pg { padding-top: 34px; }
+  .pg-run { padding-left: 18px; padding-right: 18px; }
+}
