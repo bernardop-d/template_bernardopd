@@ -1574,3 +1574,33 @@ body.term-open .term-fab { opacity: 0; pointer-events: none; }
 }
 @media (prefers-reduced-motion: reduce) { .ft-caret { animation: none; } }
 .contact-split { padding-bottom: clamp(70px, 8vw, 110px); }
+
+/* ============================================================
+   DIÁRIO EM GRAVURA PRETO E BRANCO (prévia)
+   Mesma linguagem do site: papel claro, tinta preta, tons de
+   gravura. As imagens passam por um filtro de "tinta" em 5 tons.
+   ============================================================ */
+.book-stage { --paper: #eeebe3; --ink: #121212; --rule: rgba(0, 0, 0, .2); --gold: #444; --blue: #555; --red: #1a1a1a; filter: grayscale(1); }
+.book .cover img, .book .pg-mapimg img { filter: url(#ink) contrast(1.05) !important; }
+.book .cover.cover-img::after { box-shadow: inset 0 0 0 1px rgba(0, 0, 0, .6), inset 0 0 34px rgba(0, 0, 0, .45); }
+.face, .book-base {
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 52%, rgba(0, 0, 0, .16) 100%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 .16 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    var(--paper);
+}
+.pg-mapimg { background: #111; }
+.pg-title-page .pg-title { background: #f6f4ee; outline-color: #121212; box-shadow: 0 0 0 7px rgba(246, 244, 238, .6); }
+.pg-title-page .pg-title::before, .pg-title-page .pg-title::after { color: #121212; }
+.pg-stamp, .pg-label { background: #d9d6ce; }
+.pg-flag { background: #121212; color: #eeebe3; }
+.log + .pg-label + .pg-desc::first-letter, .pg-lead::first-letter { color: #121212; }
+.pg-link { color: #121212; border-bottom-color: #121212; }
+.img-text { color: #0e0e0e; text-shadow: 0 0 6px rgba(240, 240, 236, .85); }
+.img-link { color: #0e0e0e; text-shadow: 0 0 6px rgba(240, 240, 236, .9); }
+.ribbon { background: linear-gradient(90deg, #111, #3a3a3a 45%, #222 60%, #111); }
+.edge { background: repeating-linear-gradient(90deg, #e6e3db 0 1px, #8c8a85 1px 2px); }
+.book.open .face.front::before { background: linear-gradient(225deg, #0b0b0b 0 50%, #cfcbc2 50% 100%); }
+.map-spot:hover, .map-spot:focus-visible { background: radial-gradient(closest-side, rgba(255, 255, 255, .25), rgba(255, 255, 255, 0)); box-shadow: 0 0 0 1px rgba(0, 0, 0, .5); }
+.map-spot.is-now::after { border-color: rgba(255, 255, 255, .9); }
+.toc-spot:hover, .toc-spot:focus-visible { background: rgba(0, 0, 0, .08); box-shadow: inset 0 -2px 0 #121212; }
