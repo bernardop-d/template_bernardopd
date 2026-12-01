@@ -1518,3 +1518,59 @@ body.term-open .term-fab { opacity: 0; pointer-events: none; }
   .term-fab span { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { .cterm-caret { animation: none; } }
+
+/* ============================================================
+   CONTATO EM DUAS COLUNAS + TERMINAL INTERATIVO + RODAPÉ-PROMPT
+   ============================================================ */
+.contact-split {
+  display: grid; grid-template-columns: minmax(0, .9fr) minmax(0, 1.1fr); gap: clamp(32px, 5vw, 80px);
+  align-items: center; text-align: left;
+  max-width: 1320px; margin: 0 auto; padding-top: clamp(100px, 12vw, 170px);
+}
+.sec-cd { font-size: 12px; letter-spacing: .06em; color: var(--faint); margin-bottom: 18px; }
+.contact-split .contact-head { font-size: clamp(42px, 5.2vw, 78px); margin-bottom: 22px; }
+.contact-lead { font-size: clamp(15px, 1.35vw, 18px); line-height: 1.6; color: var(--fg); max-width: 34ch; }
+.contact-loc { margin-top: 14px; font-size: 11px; letter-spacing: .14em; text-transform: uppercase; color: var(--muted); }
+.contact-split .contact-kicker { margin-top: 28px; text-align: left; font-size: 11px; color: var(--faint); }
+.contact-split .cterm { margin: 0; max-width: none; }
+
+.cterm-bar { position: relative; }
+.cterm-full { margin-left: auto; font-size: 10.5px; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+.cterm-full:hover { color: var(--fg); }
+.cterm-full kbd { font-family: var(--mono); padding: 0 5px; border: 1px solid currentColor; border-radius: 3px; }
+.cterm-body { max-height: min(62vh, 480px); overflow-y: auto; scrollbar-width: thin; scrollbar-color: var(--line) transparent; cursor: text; }
+.cterm-out .t-cmd { color: var(--fg); margin-top: 6px; }
+.cterm-out .t-cmd::before { content: '$ '; color: var(--faint); }
+.cterm-out .t-res { color: var(--muted); white-space: pre-wrap; }
+.cterm-out .t-res a { color: var(--fg); border-bottom: 1px dotted var(--fg); }
+.cterm-in { display: flex; align-items: center; gap: 8px; margin-top: 8px; opacity: 0; transition: opacity .4s ease .7s; }
+.cterm.ready .cterm-in { opacity: 1; }
+.cterm-in input {
+  flex: 1; min-width: 0; background: transparent; border: 0; outline: none;
+  font: inherit; color: var(--fg); caret-color: var(--fg);
+}
+.cterm-in input::placeholder { color: var(--faint); }
+.cterm-in:focus-within .cterm-ps { color: var(--fg); }
+
+/* rodapé: o site termina num prompt */
+.footer.footer-term {
+  background: #050505; color: var(--fg);
+  border-top: 1px dashed var(--line);
+  padding: clamp(28px, 4vw, 44px) var(--pad) clamp(70px, 8vw, 90px);
+  display: grid; gap: 16px;
+}
+.ft-line { font-size: clamp(16px, 2vw, 26px); letter-spacing: -.01em; }
+.ft-ps { color: var(--muted); }
+.ft-caret { display: inline-block; width: .55em; height: 1em; margin-left: .15em; vertical-align: -.12em; background: var(--fg); animation: blink 1.05s steps(1) infinite; }
+.ft-links { display: flex; flex-wrap: wrap; gap: 10px 26px; font-size: 12px; letter-spacing: .06em; color: var(--muted); }
+.ft-links a { color: var(--fg); border-bottom: 1px dotted var(--faint); }
+.ft-links a:hover { border-color: var(--fg); }
+.footer-term .footer-hint { margin: 0; font-size: 11px; color: var(--faint); opacity: 1; }
+.footer-term .footer-hint kbd { border-color: var(--faint); }
+
+@media (max-width: 900px) {
+  .contact-split { grid-template-columns: 1fr; }
+  .contact-lead { max-width: none; }
+}
+@media (prefers-reduced-motion: reduce) { .ft-caret { animation: none; } }
+.contact-split { padding-bottom: clamp(70px, 8vw, 110px); }

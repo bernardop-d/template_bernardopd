@@ -15,7 +15,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:ital,wght@0,400;0,700;1,400&family=IM+Fell+English:ital@0;1&family=IM+Fell+English+SC&family=IM+Fell+English+SC&family=IM+Fell+English+SC&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="css/style.css?v=site8" />
+  <link rel="stylesheet" href="css/style.css?v=site11" />
 </head>
 <body>
 
@@ -706,16 +706,22 @@
 
 
     <!-- CONTATO -->
-    <section class="contact" id="contato">
-      <h2 class="contact-head reveal" data-i18n="contact.h">Vamos <em>conversar</em>.</h2>
-      <p class="contact-kicker reveal" data-i18n="contact.k2">Escolha um canal. Ou aperte <kbd>/</kbd> em qualquer lugar do site.</p>
+    <section class="contact contact-split" id="contato">
+      <div class="contact-copy reveal">
+        <p class="sec-cd" aria-hidden="true">$ cd ~/contato</p>
+        <h2 class="contact-head" data-i18n="contact.h">Vamos <em>conversar</em>.</h2>
+        <p class="contact-lead" data-i18n="contact.lead">Aberto a conversar sobre vagas e projetos full stack com Java, Spring Boot e Angular.</p>
+        <p class="contact-loc" data-i18n="contact.loc">Rio de Janeiro, Brasil · português e inglês</p>
+        <p class="contact-kicker" data-i18n="contact.k3">Escolha um canal ao lado, ou digite <kbd>help</kbd> no terminal.</p>
+      </div>
 
       <div class="cterm reveal" id="contactTerm">
         <header class="cterm-bar">
           <span class="cterm-dots" aria-hidden="true"><i></i><i></i><i></i></span>
           <span>bernardo@portfolio: ~/contato</span>
+          <button type="button" class="cterm-full" data-term-open data-i18n="contact.full">tela cheia <kbd>/</kbd></button>
         </header>
-        <div class="cterm-body">
+        <div class="cterm-body" id="ctermBody">
           <p class="cterm-cmd"><span class="cterm-ps" aria-hidden="true">$</span> <span class="cterm-typed" data-text="contato --listar">contato --listar</span></p>
           <ul class="cterm-list">
             <li><span class="ck">email</span><a href="mailto:contato.bernardopd@gmail.com">contato.bernardopd@gmail.com</a><button type="button" class="cterm-act" data-copy="contato.bernardopd@gmail.com" data-i18n="contact.copy">[ copiar ]</button></li>
@@ -724,7 +730,11 @@
             <li><span class="ck">github</span><a href="https://github.com/bernardop-d" target="_blank" rel="noopener">github.com/bernardop-d</a><a class="cterm-act" href="https://github.com/bernardop-d" target="_blank" rel="noopener" data-i18n="contact.open">[ abrir ]</a></li>
             <li><span class="ck">cv</span><a href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener">curriculo.pdf</a><a class="cterm-act" href="assets/Curriculo_Bernardopd.pdf" download data-i18n="contact.download">[ baixar ]</a></li>
           </ul>
-          <p class="cterm-prompt"><span class="cterm-ps" aria-hidden="true">$</span> <button type="button" class="cterm-open" data-term-open data-i18n="contact.more">abrir o terminal completo <kbd>/</kbd></button><span class="cterm-caret" aria-hidden="true"></span></p>
+          <div class="cterm-out" id="ctermOut" aria-live="polite"></div>
+          <form class="cterm-in" id="ctermForm" autocomplete="off">
+            <label for="ctermInput" class="cterm-ps">$</label>
+            <input id="ctermInput" type="text" spellcheck="false" autocapitalize="off" placeholder="digite help e aperte enter" data-i18n-ph="contact.ph" aria-label="Comando do terminal" />
+          </form>
         </div>
       </div>
     </section>
@@ -732,26 +742,16 @@
   </main>
 
   <!-- RODAPÉ -->
-  <footer class="footer">
-    <div class="footer-top">
-      <div>
-        <p>Bernardo P.D.</p>
-        <p>© <span id="year">2026</span></p>
-        <p class="footer-hint" data-i18n="foot.hint">aperte <kbd>/</kbd> para abrir o terminal</p>
-      </div>
-      <ul>
-        <li><a href="https://www.linkedin.com/in/bernardop-d" target="_blank" rel="noopener">LinkedIn</a></li>
-        <li><a href="https://github.com/bernardop-d" target="_blank" rel="noopener">GitHub</a></li>
-        <li><a href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener" data-i18n="nav.cv">Currículo</a></li>
-      </ul>
-      <ul class="footer-nav">
-        <li><a href="#topo" data-i18n="nav.home">Início</a></li>
-        <li><a href="#sobre" data-i18n="nav.about">Sobre</a></li>
-        <li><a href="#projetos" data-i18n="nav.projects">Projetos</a></li>
-        <li><a href="#contato" data-i18n="nav.contact">Contato</a></li>
-      </ul>
-    </div>
-    <p class="footer-word" aria-hidden="true">Bernardo D.</p>
+  <footer class="footer footer-term">
+    <p class="ft-line"><span class="ft-ps">bernardo@portfolio:~$</span> <span class="ft-cmd">exit</span><span class="ft-caret" aria-hidden="true"></span></p>
+    <nav class="ft-links" aria-label="Rodapé">
+      <span>© <span id="year">2026</span> Bernardo P. Dutra</span>
+      <a href="https://www.linkedin.com/in/bernardop-d" target="_blank" rel="noopener">linkedin</a>
+      <a href="https://github.com/bernardop-d" target="_blank" rel="noopener">github</a>
+      <a href="assets/Curriculo_Bernardopd.pdf" target="_blank" rel="noopener" data-i18n="foot.cv">curriculo.pdf</a>
+      <a href="#topo" data-i18n="foot.top">cd ~ <span aria-hidden="true">↑</span></a>
+    </nav>
+    <p class="footer-hint" data-i18n="foot.hint">aperte <kbd>/</kbd> para abrir o terminal</p>
   </footer>
 
 
@@ -775,6 +775,6 @@
     </div>
   </div>
 
-  <script src="js/script.js?v=site4"></script>
+  <script src="js/script.js?v=site5"></script>
 </body>
 </html>
