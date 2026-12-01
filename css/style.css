@@ -420,7 +420,10 @@ body::after {
 }
 .edge-r { left: calc(50% + var(--pw)); width: calc(var(--r, 8) * 1.5px); border-radius: 0 3px 3px 0; }
 .edge-l { right: calc(50% + var(--pw)); width: calc(var(--l, 0) * 1.5px); border-radius: 3px 0 0 3px; }
-.book:not(.open) .edge-l { opacity: 0; }
+.book:not(.open) .edge-l { opacity: 0; transition: opacity .2s; }
+/* a pilha da esquerda só aparece depois que a capa assenta (senão vira uma linha solta durante a abertura) */
+.book.open .edge-l { transition: width .9s var(--ease), opacity .4s ease 1.1s; }
+.book.opening .edge-l { transition-delay: 0s, 1.8s; }
 
 @media (max-width: 760px) {
   .book-stage { --ph: calc(var(--pw) * 1.62); }
@@ -634,7 +637,7 @@ body::after {
     var(--paper);
 }
 .pg { font-family: 'IM Fell English', Georgia, serif; font-size: clamp(13px, 1.15vw, 15.5px); line-height: 1.48; color: var(--ink); }
-.pg:not(.pg-chart)::before {        /* filete fino em volta de cada página */
+.pg:not(.pg-chart):not(.pg-mapimg)::before {        /* filete fino em volta de cada página */
   content: ''; position: absolute; inset: 12px; pointer-events: none;
   border: 1px solid rgba(61, 40, 20, .45); outline: 1px solid rgba(61, 40, 20, .2); outline-offset: -5px;
 }
@@ -748,6 +751,123 @@ body::after {
   }
   .pg-mapimg .map-spot { display: none; }
 }
+
+/* ============================================================
+   PÁGINAS DO DIÁRIO NO NÍVEL DA CAPA E DO MAPA ILUSTRADOS
+   pergaminho quente com grão e linhas de rumo, cantos barrocos,
+   gravuras por entrada, cartelas, faixas e capitulares
+   ============================================================ */
+.book-stage { --paper: #e4cb98; --gold: #b88a3a; --blue: #4e6b72; --red: #8a3324; }
+.face, .book-base {
+  background:
+    radial-gradient(ellipse at 50% 48%, transparent 46%, rgba(110, 62, 14, .34) 100%),
+    repeating-conic-gradient(from 0deg at 78% 22%, rgba(61, 40, 20, .07) 0 .25deg, transparent .25deg 11.25deg),
+    radial-gradient(circle at 22% 80%, rgba(150, 95, 30, .14), transparent 34%),
+    radial-gradient(circle at 70% 30%, rgba(255, 236, 190, .35), transparent 40%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .22 0 0 0 0 .08 0 0 0 .22 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23g)'/%3E%3C/svg%3E"),
+    var(--paper);
+}
+/* cantos barrocos (dourado, azul e vermelho apagados) */
+.pg:not(.pg-mapimg) {
+  background:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg transform=''%3E%3Cg fill='none' stroke='%233d2814' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M6 6 H74 M6 6 V74' stroke-width='1'/%3E%3Cpath d='M10 10 H58 M10 10 V58' stroke-width='.6' opacity='.7'/%3E%3Cpath d='M14 50 C12 26 26 13 50 14' stroke-width='2.2'/%3E%3Cpath d='M50 14 C62 14 66 26 56 30 C49 33 45 24 52 22'/%3E%3Cpath d='M14 50 C14 62 26 66 30 56 C33 49 24 45 22 52'/%3E%3Cpath d='M20 20 C32 16 38 24 30 32 C24 36 18 30 20 20 Z' fill='%23b88a3a' stroke-width='.8'/%3E%3Cpath d='M30 36 C40 32 48 38 40 44 C34 48 28 42 30 36 Z' fill='%234e6b72' stroke-width='.8'/%3E%3Cpath d='M36 30 C32 40 38 48 44 40 C48 34 42 28 36 30 Z' fill='%234e6b72' stroke-width='.8' opacity='.85'/%3E%3Ccircle cx='24' cy='42' r='3' fill='%238a3324' stroke-width='.7'/%3E%3Ccircle cx='42' cy='24' r='3' fill='%238a3324' stroke-width='.7'/%3E%3Cpath d='M6 6 l5 -2 l2 5 l-5 2 z' fill='%23b88a3a' stroke-width='.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") top 4px left 4px / 66px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg transform='translate(80 0) scale(-1 1)'%3E%3Cg fill='none' stroke='%233d2814' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M6 6 H74 M6 6 V74' stroke-width='1'/%3E%3Cpath d='M10 10 H58 M10 10 V58' stroke-width='.6' opacity='.7'/%3E%3Cpath d='M14 50 C12 26 26 13 50 14' stroke-width='2.2'/%3E%3Cpath d='M50 14 C62 14 66 26 56 30 C49 33 45 24 52 22'/%3E%3Cpath d='M14 50 C14 62 26 66 30 56 C33 49 24 45 22 52'/%3E%3Cpath d='M20 20 C32 16 38 24 30 32 C24 36 18 30 20 20 Z' fill='%23b88a3a' stroke-width='.8'/%3E%3Cpath d='M30 36 C40 32 48 38 40 44 C34 48 28 42 30 36 Z' fill='%234e6b72' stroke-width='.8'/%3E%3Cpath d='M36 30 C32 40 38 48 44 40 C48 34 42 28 36 30 Z' fill='%234e6b72' stroke-width='.8' opacity='.85'/%3E%3Ccircle cx='24' cy='42' r='3' fill='%238a3324' stroke-width='.7'/%3E%3Ccircle cx='42' cy='24' r='3' fill='%238a3324' stroke-width='.7'/%3E%3Cpath d='M6 6 l5 -2 l2 5 l-5 2 z' fill='%23b88a3a' stroke-width='.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") top 4px right 4px / 66px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg transform='translate(0 80) scale(1 -1)'%3E%3Cg fill='none' stroke='%233d2814' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M6 6 H74 M6 6 V74' stroke-width='1'/%3E%3Cpath d='M10 10 H58 M10 10 V58' stroke-width='.6' opacity='.7'/%3E%3Cpath d='M14 50 C12 26 26 13 50 14' stroke-width='2.2'/%3E%3Cpath d='M50 14 C62 14 66 26 56 30 C49 33 45 24 52 22'/%3E%3Cpath d='M14 50 C14 62 26 66 30 56 C33 49 24 45 22 52'/%3E%3Cpath d='M20 20 C32 16 38 24 30 32 C24 36 18 30 20 20 Z' fill='%23b88a3a' stroke-width='.8'/%3E%3Cpath d='M30 36 C40 32 48 38 40 44 C34 48 28 42 30 36 Z' fill='%234e6b72' stroke-width='.8'/%3E%3Cpath d='M36 30 C32 40 38 48 44 40 C48 34 42 28 36 30 Z' fill='%234e6b72' stroke-width='.8' opacity='.85'/%3E%3Ccircle cx='24' cy='42' r='3' fill='%238a3324' stroke-width='.7'/%3E%3Ccircle cx='42' cy='24' r='3' fill='%238a3324' stroke-width='.7'/%3E%3Cpath d='M6 6 l5 -2 l2 5 l-5 2 z' fill='%23b88a3a' stroke-width='.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") bottom 4px left 4px / 66px no-repeat,
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='80' height='80' viewBox='0 0 80 80'%3E%3Cg transform='translate(80 80) scale(-1 -1)'%3E%3Cg fill='none' stroke='%233d2814' stroke-width='1.1' stroke-linecap='round'%3E%3Cpath d='M6 6 H74 M6 6 V74' stroke-width='1'/%3E%3Cpath d='M10 10 H58 M10 10 V58' stroke-width='.6' opacity='.7'/%3E%3Cpath d='M14 50 C12 26 26 13 50 14' stroke-width='2.2'/%3E%3Cpath d='M50 14 C62 14 66 26 56 30 C49 33 45 24 52 22'/%3E%3Cpath d='M14 50 C14 62 26 66 30 56 C33 49 24 45 22 52'/%3E%3Cpath d='M20 20 C32 16 38 24 30 32 C24 36 18 30 20 20 Z' fill='%23b88a3a' stroke-width='.8'/%3E%3Cpath d='M30 36 C40 32 48 38 40 44 C34 48 28 42 30 36 Z' fill='%234e6b72' stroke-width='.8'/%3E%3Cpath d='M36 30 C32 40 38 48 44 40 C48 34 42 28 36 30 Z' fill='%234e6b72' stroke-width='.8' opacity='.85'/%3E%3Ccircle cx='24' cy='42' r='3' fill='%238a3324' stroke-width='.7'/%3E%3Ccircle cx='42' cy='24' r='3' fill='%238a3324' stroke-width='.7'/%3E%3Cpath d='M6 6 l5 -2 l2 5 l-5 2 z' fill='%23b88a3a' stroke-width='.6'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E") bottom 4px right 4px / 66px no-repeat;
+}
+.pg:not(.pg-chart):not(.pg-mapimg)::before { inset: 10px; border-color: rgba(61, 40, 20, .5); }
+.pg { padding-top: clamp(24px, 3vw, 38px); }
+
+/* gravuras */
+.vig { display: block; width: 86%; height: auto; max-height: 38%; margin: 10px auto 4px; overflow: visible; }
+.vig-sm { width: 62%; max-height: 26%; margin: 14px auto 0; }
+.pg-title-page .vig { margin-top: auto; }
+.pg-feature .vig { max-height: 30%; margin-top: 8px; }
+
+/* títulos em cartela */
+.pg-title-page .pg-title {
+  align-self: center; text-align: center; margin-top: 10px;
+  padding: 8px 22px 10px; position: relative;
+  background: rgba(239, 226, 192, .75);
+  border: 1px solid var(--ink); outline: 2px solid var(--gold); outline-offset: 3px;
+  box-shadow: 0 0 0 7px rgba(239, 226, 192, .5);
+}
+.pg-title-page .pg-title::before, .pg-title-page .pg-title::after {
+  content: '❦'; position: absolute; top: 50%; translate: 0 -50%; font-size: 16px; font-style: normal; color: var(--red);
+}
+.pg-title-page .pg-title::before { left: -18px; rotate: 180deg; }
+.pg-title-page .pg-title::after { right: -18px; }
+.pg-title-page .pg-stack { align-self: center; margin: 12px 0 46px; }
+.pg-feature .pg-stack { margin-bottom: 10px; }
+.pg-feature .pg-lead { margin-bottom: 44px; }
+.pg-h { color: var(--ink); text-shadow: 0 1px 0 rgba(255, 240, 200, .5); }
+
+/* data como faixa de pergaminho (no lugar do carimbo) */
+.pg-stamp {
+  align-self: center; rotate: -2deg; opacity: 1; border: 0; border-radius: 0;
+  -webkit-mask-image: none; mask-image: none;
+  padding: 4px 26px 3px; color: var(--ink); background: #d8b97c;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 10px) 50%, 100% 100%, 0 100%, 10px 50%);
+  box-shadow: inset 0 -2px 0 rgba(61, 40, 20, .2);
+}
+.pg-flag {
+  align-self: center; background: var(--red); color: #f3e2bb;
+  clip-path: polygon(0 0, 100% 0, calc(100% - 9px) 50%, 100% 100%, 0 100%, 9px 50%); padding: 4px 22px 3px;
+}
+
+/* rótulos como faixinhas */
+.pg-label {
+  align-self: flex-start; padding: 2px 16px 1px; background: rgba(216, 185, 124, .85);
+  clip-path: polygon(0 0, 100% 0, calc(100% - 7px) 50%, 100% 100%, 0 100%, 7px 50%);
+}
+.pg-label::before, .pg-label::after { content: none; }
+
+/* capitulares */
+.log + .pg-label + .pg-desc::first-letter, .pg-lead::first-letter {
+  float: left; font-size: 3.1em; line-height: .82; padding: 4px 6px 0 0; color: var(--red);
+  font-family: 'IM Fell English', Georgia, serif;
+}
+
+.log tr:first-child th, .log tr:first-child td { border-top: 2px solid var(--ink); }
+.log tr:last-child th, .log tr:last-child td { border-bottom: 2px solid var(--ink); }
+.pg-link { color: var(--red); border-bottom-color: var(--red); }
+.pg-folio { color: var(--ink); }
+
+/* índice com rosa dos ventos de marca d'água */
+.toc-rose { position: absolute; right: -8%; top: 30%; width: 80%; opacity: .1; pointer-events: none; }
+.pg-toc:not(.pg-mapimg) > :not(.toc-rose) { position: relative; }
+.toc li span:first-child { color: var(--red); opacity: .85; }
+
+/* ex libris como ex-líbris impresso */
+.exlibris { background: rgba(239, 226, 192, .7); outline-color: var(--gold); }
+.exlibris::before, .exlibris::after { color: var(--red); }
+.pg-intro .pg-epigraph { margin: 10px 0 auto; }
+
+/* contracapa com lacre */
+.seal { display: block; width: 190px; height: auto; margin: auto auto 10px; filter: drop-shadow(0 3px 4px rgba(40, 10, 5, .45)); }
+.pg-back .pg-epigraph { text-align: center; margin: 0 0 16px; }
+.pg-back .pg-link, .pg-back .pg-close { align-self: center; }
+
+/* número da página centralizado no rodapé, longe dos arabescos */
+.pg-left .pg-folio, .pg-right .pg-folio { left: 50%; right: auto; translate: -50% 0; bottom: 18px; }
+/* fim */
+.pg-end .pg-h { margin-top: auto; }
+.pg-end .vig-sm { margin-bottom: 6px; }
+
+/* linhas do índice clicáveis: realce de marca-texto antigo */
+.toc-spot { border-radius: 4px; }
+.toc-spot:hover, .toc-spot:focus-visible { background: rgba(184, 138, 58, .18); box-shadow: inset 0 -2px 0 rgba(138, 51, 36, .55); }
+
+/* texto escrito por cima das imagens do diário (no lugar do que vinha gravado nelas) */
+.img-text {
+  position: absolute; z-index: 2; margin: 0;
+  display: flex; align-items: center; justify-content: center; text-align: center;
+  font-family: 'IM Fell English', Georgia, serif; font-style: italic; color: #3a2410;
+  line-height: 1.3; text-shadow: 0 0 6px rgba(240, 215, 160, .6);
+}
+.exl-text { font-size: clamp(13px, 1.45vw, 18.5px); }
+.toc-note { font-size: clamp(10px, 1.05vw, 13.5px); justify-content: flex-start; text-align: left; }
+@media (max-width: 760px) { .img-text { display: none; } }
 
 /* controles */
 .book-ctrl {
