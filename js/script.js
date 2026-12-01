@@ -552,39 +552,61 @@
     if (book && book.goTo) setTimeout(function () { book.goTo(page); }, 600);
   }
   function link(href, label) { return '<a href="' + href + '" target="_blank" rel="noopener">' + label + '</a>'; }
+  function T(pt, en) { return document.documentElement.lang === 'en' ? en : pt; }
+  var EMAIL = 'contato.bernardopd@gmail.com';
 
   var CMDS = {
     help: function () {
-      return [
+      return T([
         'comandos disponíveis:',
         '  whoami        quem sou eu',
         '  ls            o que tem aqui',
         '  sobre         vai para "Sobre"',
+        '  projetos      lista rápida dos projetos',
         '  diario        abre o diário de bordo',
         '  carta         abre a carta de navegação',
-        '  experiencia   apólice, embarque e nota de pedido',
+        '  experiencia   Bradesco, Elcano e Hércules',
         '  stack         tecnologias que uso',
-        '  contato       manda um telegrama',
-        '  cv            abre o currículo (pdf)',
-        '  github · linkedin',
+        '  email         copia meu e-mail',
+        '  whatsapp · linkedin · github · cv',
         '  clear · exit'
-      ].join('\n');
+      ], [
+        'available commands:',
+        '  whoami        who I am',
+        '  ls            what is here',
+        '  sobre         go to "About"',
+        '  projetos      quick list of projects',
+        '  diario        open the logbook',
+        '  carta         open the sea chart',
+        '  experiencia   Bradesco, Elcano and Hércules',
+        '  stack         tech I use',
+        '  email         copy my e-mail',
+        '  whatsapp · linkedin · github · cv',
+        '  clear · exit'
+      ]).join('\n');
     },
-    whoami: function () { return 'Bernardo P. Dutra — dev full stack na Bradesco Seguros.\nRio de Janeiro. Antes: 11 navios na Navegação Elcano.'; },
-    ls: function () { return 'sobre/  diario/  carta/  experiencia/  contato/  curriculo.pdf'; },
+    whoami: function () { return T('Bernardo P. Dutra — dev full stack na Bradesco Seguros.\nRio de Janeiro. Antes: 11 navios na Navegação Elcano.', 'Bernardo P. Dutra — full stack dev at Bradesco Seguros.\nRio de Janeiro, Brazil. Before that: 11 ships at Navegação Elcano.'); },
+    ls: function () { return 'sobre/  projetos/  diario/  carta/  experiencia/  contato/  curriculo.pdf'; },
     sobre: function () { close(); go('#sobre'); return 'indo para sobre/ ...'; },
-    diario: function () { close(); openBook(2); return 'abrindo o diário de bordo ...'; },
-    projetos: function () { return CMDS.diario(); },
+    diario: function () {
+      close(); var bk = document.querySelector('[data-view="book"]'); if (bk) bk.click(); openBook(2);
+      return T('abrindo o diário de bordo ...', 'opening the logbook ...');
+    },
+    projetos: function () {
+      close(); var ls = document.querySelector('[data-view="list"]'); if (ls) ls.click(); go('#projetos');
+      return T('lista rápida dos projetos ...', 'quick list of projects ...');
+    },
     carta: function () {
-      close(); openBook(1);
+      close(); var bk = document.querySelector('[data-view="book"]'); if (bk) bk.click(); openBook(1);
       return 'desenrolando a carta de navegação ...';
     },
     experiencia: function () { close(); go('#experiencia'); return 'abrindo a papelada ...'; },
-    contato: function () {
-      close(); go('#contato');
-      setTimeout(function () { var f = document.getElementById('tgFrom'); if (f) f.focus({ preventScroll: true }); }, 700);
-      return 'preparando o telegrama ...';
+    contato: function () { close(); go('#contato'); return T('abrindo os canais de contato ...', 'opening contact channels ...'); },
+    email: function () {
+      try { navigator.clipboard.writeText(EMAIL); } catch (e) {}
+      return T('copiado: ', 'copied: ') + '<a href="mailto:' + EMAIL + '">' + EMAIL + '</a>';
     },
+    whatsapp: function () { window.open('https://wa.me/5521976758520', '_blank', 'noopener'); return link('https://wa.me/5521976758520', '(21) 97675-8520'); },
     stack: function () { return 'java · spring boot · angular · python · sql (postgresql, mysql)\nfastapi · selenium · google adk · git · jira'; },
     cv: function () { window.open(CV, '_blank', 'noopener'); return 'abrindo ' + link(CV, 'curriculo.pdf'); },
     github: function () { window.open('https://github.com/bernardop-d', '_blank', 'noopener'); return link('https://github.com/bernardop-d', 'github.com/bernardop-d'); },
@@ -614,7 +636,7 @@
     if (!name) return;
     history.push(line); hi = history.length;
     var fn = Object.prototype.hasOwnProperty.call(CMDS, name) ? CMDS[name] : null;
-    var res = fn ? fn(arg) : 'comando não encontrado: ' + esc(name) + '. digite <b>help</b>';
+    var res = fn ? fn(arg) : T('comando não encontrado: ', 'command not found: ') + esc(name) + T('. digite <b>help</b>', '. type <b>help</b>');
     if (name !== 'clear') print(line, res);
   }
 
@@ -622,12 +644,15 @@
     if (!term.hidden) return;
     lastFocus = document.activeElement;
     term.hidden = false;
+    document.body.classList.add('term-open');
+    try { localStorage.setItem('bpd-tip', '1'); } catch (e) {}
+    var tip = document.getElementById('termTip'); if (tip) tip.hidden = true;
     if (!out.childElementCount) print('help', CMDS.help());
     setTimeout(function () { input.focus(); }, 30);
   }
   function close() {
     if (term.hidden) return;
-    term.hidden = true; input.value = '';
+    term.hidden = true; input.value = ''; document.body.classList.remove('term-open');
     if (lastFocus && lastFocus.focus) lastFocus.focus({ preventScroll: true });
   }
 
@@ -643,6 +668,9 @@
     }
   });
   closeB.addEventListener('click', close);
+  document.addEventListener('click', function (e) {
+    if (e.target.closest('[data-term-open]')) { e.preventDefault(); open(); }
+  });
   term.addEventListener('click', function (e) { if (e.target === term) close(); });
 
   document.addEventListener('keydown', function (e) {
@@ -857,7 +885,7 @@
    vem deste dicionário. Navegador em outro idioma abre em inglês.
    ================================================================ */
 (function () {
-  var EN = {"nav.home": "Home", "nav.about": "About", "nav.projects": "Projects", "nav.method": "Method", "nav.exp": "Experience", "nav.legacy": "Legacy", "nav.contact": "Contact", "nav.cv": "Résumé", "hero.kicker": "[ Full stack dev · Rio de Janeiro, Brazil ]", "hero.head": "I give legacy<br />systems <span class=\"strike\">maintenance</span><br />a future.<span class=\"caret\" aria-hidden=\"true\"></span>", "hero.story": "I'm Bernardo, a full stack developer at Bradesco Seguros, one of Brazil's largest insurers. I migrate legacy Java EJB modules to Spring Boot and Angular, one at a time, without losing a single record along the way, until the old system becomes a new one from the inside.", "hero.meta": "Java · Spring Boot · Angular · SQL · Python", "hero.cta": "View projects <span aria-hidden=\"true\">↓</span>", "hero.cv": "Résumé (PDF)", "hero.talk": "Let's talk", "hero.fig": "Fig. 01 — the dev, half compiled", "hero.day": "By day: Bradesco Seguros · By night: AI agents", "hero.edu": "Systems Analysis &amp; Dev · Estácio · 2027", "about.h": "Real problem first.<br />Code second.", "about.p1": "I'm Bernardo Pereira Dutra, a <em>full stack</em> developer in Rio de Janeiro with about 2 years in tech. I'm currently a full stack development intern at <em>Bradesco Seguros</em>, modernizing the legal department system: I migrate legacy Java EJB modules to Spring Boot on the back end and Angular on the front end.", "about.p2": "Day to day I refactor legacy code with OOP, Design Patterns and DRY, build reusable components, move modules into micro-frontends, and write test scenarios and SQL queries for critical production reports, always close to the Product Owners.", "about.p3": "Before that, at Navegação Elcano, a shipping company, I learned hands-on what working with real systems means. I also study AI applied to development to ship with more quality and speed. I'm finishing a degree in Systems Analysis and Development at Estácio, due June 2027.", "facts.stack.t": "Main stack", "facts.stack.d": "Java, Spring Boot, Angular", "facts.arch.t": "Architecture", "facts.arch.d": "OOP, Design Patterns, DRY, micro-frontends", "facts.data.t": "Data", "facts.data.d": "PostgreSQL, MySQL, DBeaver", "facts.also.t": "Also use", "facts.also.d": "Python, JIRA, Scrapy, Git, cloud (beginner)", "facts.ai.t": "Applied AI", "facts.ai.d": "Coding assistants, prompt engineering, agents", "facts.lang.t": "Languages", "facts.lang.d": "Native Portuguese, advanced English, basic Spanish", "proj.h": "<em>Projects</em>", "proj.note": "Logbook.<br />Turn the page.", "proj.viewBook": "Logbook", "proj.viewList": "Quick list", "proj.tag.destaque": "Featured", "proj.tag.freela": "Freelance", "proj.code": "Code on GitHub <span aria-hidden=\"true\">↗</span>", "proj.live": "Live <span aria-hidden=\"true\">↗</span>", "proj.bookNote": "The illustrated logbook is in Portuguese. The quick list has every project in English.", "proj.agent.desc": "Multi-agent system: you describe a problem in plain language and a root agent decides which specialists to call (web search, code, files, terminal) until it is solved.", "proj.agent.res": "Runs the code it writes in an isolated subprocess and iterates on the errors.", "proj.hercules.desc": "Orders, inventory and automatic WhatsApp confirmation for a party rental business that kept everything on paper. Built from scratch.", "proj.hercules.res": "80% of manual work eliminated and twice as many customers served in peak season.", "proj.loja.desc": "Terminal store management in plain Java: products, sales and inventory control with JDBC, the DAO pattern and MySQL. No frameworks, to understand every layer.", "proj.bot.desc": "REST API that scans LinkedIn, filters jobs by work arrangement and exports a CSV validated with Pydantic.", "proj.anna.desc": "Terminal assistant that reviews Java and Python code, points out common mistakes and explains concepts to beginners.", "proj.blog.desc": "A blog that publishes itself: a Python script writes the posts and CI/CD ships them.", "date.mar26": "Mar 2026", "date.feb26": "Feb 2026", "date.sepnov25": "Sep – Nov 2025", "method.h": "How I <em>work</em>", "method.note": "Before shipping code,<br />I ask myself:", "method.q0": "Does it solve a real problem?", "method.a0": "Pretty code that changes nobody's life is a hobby. I start from the pain, not the stack.", "method.q1": "Can someone maintain this after me?", "method.a1": "That's what OOP, Design Patterns and DRY are for. I prefer obvious and readable over clever and cryptic.", "method.q2": "Is the data still intact?", "method.a2": "Migrating legacy or writing SQL in production, correct data is worth more than a fast delivery.", "method.q3": "Can it be automated?", "method.a3": "If a machine can do it, the machine does it. I've turned hours of manual work into minutes more than once.", "exp.h": "Experience", "exp.note": "From the current port back to departure.<br />Each port in its own paperwork.", "exp.today": "[ today ]", "exp.start": "[ departure · Estácio, Jul 2024 ]", "exp.port.b": "<span>Jun 2026</span>Bradesco Seguros", "exp.port.h": "<span>Sep 2025</span>Hércules Festas", "exp.port.e": "<span>Sep 2024</span>Navegação Elcano", "exp.fig.b": "Fig. 02 — legacy kept out of the rain", "exp.fig.h": "Fig. 04 — the party leaves the paper", "exp.fig.e": "Fig. 03 — eleven ships, one terminal", "doc.0": "Insurance policy", "doc.1": "Bill of lading", "doc.2": "Purchase order", "doc.3": "Line: legacy systems", "doc.4": "Fleet: 11 ships", "doc.5": "legacy modules moving to Spring Boot + Angular", "doc.6": "hours → 30 min", "doc.7": "fleet file processing, with Batch scripts", "doc.8": "less manual work · 2× customers in peak season", "doc.9": "Insured", "doc.10": "Legal department system (legacy Java EJB)", "doc.11": "In charge", "doc.12": "B. P. Dutra · Full stack developer, intern", "doc.13": "Term", "doc.14": "Jun 2026 – present", "doc.15": "Coverage", "doc.16": "Java EJB → Spring Boot + Angular, micro-frontends, production SQL", "doc.17": "Deductible", "doc.18": "Data integrity between the legacy and the new system", "doc.19": "General terms", "doc.20": "Crew member", "doc.21": "B. P. Dutra · Technical assistant, apprentice", "doc.22": "Boarded", "doc.23": "Sep 2024", "doc.24": "Disembarked", "doc.25": "Mar 2026", "doc.26": "Declared cargo", "doc.27": "Description", "doc.28": "Qty.", "doc.29": "Technical and operational support for the fleet", "doc.30": "11 ships", "doc.31": "Batch scripts for fleet file processing, eliminating recurring failures", "doc.32": "hours → 30 min", "doc.33": "Daily SQL queries for analysis, fixing inconsistencies and data integrity", "doc.34": "daily", "doc.35": "Functional testing of critical internal apps before production", "doc.36": "3 apps", "doc.37": "Remote support to vessels (RDC Manager) and maintenance plans (AMOS)", "doc.38": "Client", "doc.39": "Party rental business that kept orders on paper", "doc.40": "Supplier", "doc.41": "B. P. Dutra · Back-end developer", "doc.42": "Timeline", "doc.43": "Sep – Nov 2025", "doc.44": "Items", "doc.45": "Item", "doc.46": "Web system from scratch", "doc.47": "Python back end (standard library HTTP)", "doc.48": "Database modeled from scratch", "doc.49": "WhatsApp integration to confirm orders", "doc.50": "Total", "doc.51": "−80% manual work · 2× customers in peak season", "doc.52": "In force", "doc.53": "Disembarked", "doc.54": "Delivered", "doc.cl0": "Legal department system modernization: migrating legacy Java EJB modules to Spring Boot and Angular, focused on maintainability and data integrity.", "doc.cl1": "Legacy refactoring with OOP, Design Patterns and DRY, using abstract classes and reusable components that cut duplication.", "doc.cl2": "Decoupling modules from the main application into micro-frontends, so each module can evolve independently.", "doc.cl3": "Features and fixes in Spring Boot and Angular, keeping data consistent between the legacy and the new system.", "doc.cl4": "Validating requirements directly with the legal Product Owners and building test scenarios with QAs and devs.", "doc.cl5": "Complex SQL queries for critical reports, following the approval flow that protects database security and performance.", "edu.h": "Education &amp; certificates", "edu.ads": "<strong>Systems Analysis and Development</strong> · Estácio · Jul 2024 – Jun 2027", "edu.gh": "GitHub Certification track", "edu.sec": "Software protection and AI security", "edu.xl": "Excelera · Excel and Data Analysis", "legacy.h": "From <em>legacy</em><br />to modern", "legacy.note": "Drag to<br />migrate the code.", "legacy.after": "After · Spring Boot", "legacy.before": "Before · Java EJB", "legacy.cap": "Illustrative example written for this portfolio, not client code. It shows the kind of migration I do: an EJB bean with a string query becomes a Spring service with a typed repository and a DTO.", "contact.h": "Let's <em>talk</em>.", "contact.k": "Send a telegram. It lands in my inbox.", "tg.title": "Telegram", "tg.office": "Portfolio post office · Rio", "tg.from": "From", "tg.to": "To", "tg.text": "Message", "tg.preview": "How it will arrive", "tg.send": "Send <span aria-hidden=\"true\">→</span>", "tg.sent": "Sent", "tg.ph.from": "your name", "tg.ph.text": "Hi Bernardo. I saw your logbook.", "foot.hint": "press <kbd>/</kbd> to open the terminal"};
+  var EN = {"nav.home": "Home", "nav.about": "About", "nav.projects": "Projects", "nav.method": "Method", "nav.exp": "Experience", "nav.legacy": "Legacy", "nav.contact": "Contact", "nav.cv": "Résumé", "hero.kicker": "[ Full stack dev · Rio de Janeiro, Brazil ]", "hero.head": "I give legacy<br />systems <span class=\"strike\">maintenance</span><br />a future.<span class=\"caret\" aria-hidden=\"true\"></span>", "hero.story": "I'm Bernardo, a full stack developer at Bradesco Seguros, one of Brazil's largest insurers. I migrate legacy Java EJB modules to Spring Boot and Angular, one at a time, without losing a single record along the way, until the old system becomes a new one from the inside.", "hero.meta": "Java · Spring Boot · Angular · SQL · Python", "hero.cta": "View projects <span aria-hidden=\"true\">↓</span>", "hero.cv": "Résumé (PDF)", "hero.talk": "Let's talk", "hero.fig": "Fig. 01 — the dev, half compiled", "hero.day": "By day: Bradesco Seguros · By night: AI agents", "hero.edu": "Systems Analysis &amp; Dev · Estácio · 2027", "about.h": "Real problem first.<br />Code second.", "about.p1": "I'm Bernardo Pereira Dutra, a <em>full stack</em> developer in Rio de Janeiro with about 2 years in tech. I'm currently a full stack development intern at <em>Bradesco Seguros</em>, modernizing the legal department system: I migrate legacy Java EJB modules to Spring Boot on the back end and Angular on the front end.", "about.p2": "Day to day I refactor legacy code with OOP, Design Patterns and DRY, build reusable components, move modules into micro-frontends, and write test scenarios and SQL queries for critical production reports, always close to the Product Owners.", "about.p3": "Before that, at Navegação Elcano, a shipping company, I learned hands-on what working with real systems means. I also study AI applied to development to ship with more quality and speed. I'm finishing a degree in Systems Analysis and Development at Estácio, due June 2027.", "facts.stack.t": "Main stack", "facts.stack.d": "Java, Spring Boot, Angular", "facts.arch.t": "Architecture", "facts.arch.d": "OOP, Design Patterns, DRY, micro-frontends", "facts.data.t": "Data", "facts.data.d": "PostgreSQL, MySQL, DBeaver", "facts.also.t": "Also use", "facts.also.d": "Python, JIRA, Scrapy, Git, cloud (beginner)", "facts.ai.t": "Applied AI", "facts.ai.d": "Coding assistants, prompt engineering, agents", "facts.lang.t": "Languages", "facts.lang.d": "Native Portuguese, advanced English, basic Spanish", "proj.h": "<em>Projects</em>", "proj.note": "Logbook.<br />Turn the page.", "proj.viewBook": "Logbook", "proj.viewList": "Quick list", "proj.tag.destaque": "Featured", "proj.tag.freela": "Freelance", "proj.code": "Code on GitHub <span aria-hidden=\"true\">↗</span>", "proj.live": "Live <span aria-hidden=\"true\">↗</span>", "proj.bookNote": "The illustrated logbook is in Portuguese. The quick list has every project in English.", "proj.agent.desc": "Multi-agent system: you describe a problem in plain language and a root agent decides which specialists to call (web search, code, files, terminal) until it is solved.", "proj.agent.res": "Runs the code it writes in an isolated subprocess and iterates on the errors.", "proj.hercules.desc": "Orders, inventory and automatic WhatsApp confirmation for a party rental business that kept everything on paper. Built from scratch.", "proj.hercules.res": "80% of manual work eliminated and twice as many customers served in peak season.", "proj.loja.desc": "Terminal store management in plain Java: products, sales and inventory control with JDBC, the DAO pattern and MySQL. No frameworks, to understand every layer.", "proj.bot.desc": "REST API that scans LinkedIn, filters jobs by work arrangement and exports a CSV validated with Pydantic.", "proj.anna.desc": "Terminal assistant that reviews Java and Python code, points out common mistakes and explains concepts to beginners.", "proj.blog.desc": "A blog that publishes itself: a Python script writes the posts and CI/CD ships them.", "date.mar26": "Mar 2026", "date.feb26": "Feb 2026", "date.sepnov25": "Sep – Nov 2025", "method.h": "How I <em>work</em>", "method.note": "Before shipping code,<br />I ask myself:", "method.q0": "Does it solve a real problem?", "method.a0": "Pretty code that changes nobody's life is a hobby. I start from the pain, not the stack.", "method.q1": "Can someone maintain this after me?", "method.a1": "That's what OOP, Design Patterns and DRY are for. I prefer obvious and readable over clever and cryptic.", "method.q2": "Is the data still intact?", "method.a2": "Migrating legacy or writing SQL in production, correct data is worth more than a fast delivery.", "method.q3": "Can it be automated?", "method.a3": "If a machine can do it, the machine does it. I've turned hours of manual work into minutes more than once.", "exp.h": "Experience", "exp.note": "From the current port back to departure.<br />Each port in its own paperwork.", "exp.today": "[ today ]", "exp.start": "[ departure · Estácio, Jul 2024 ]", "exp.port.b": "<span>Jun 2026</span>Bradesco Seguros", "exp.port.h": "<span>Sep 2025</span>Hércules Festas", "exp.port.e": "<span>Sep 2024</span>Navegação Elcano", "exp.fig.b": "Fig. 02 — legacy kept out of the rain", "exp.fig.h": "Fig. 04 — the party leaves the paper", "exp.fig.e": "Fig. 03 — eleven ships, one terminal", "doc.0": "Insurance policy", "doc.1": "Bill of lading", "doc.2": "Purchase order", "doc.3": "Line: legacy systems", "doc.4": "Fleet: 11 ships", "doc.5": "legacy modules moving to Spring Boot + Angular", "doc.6": "hours → 30 min", "doc.7": "fleet file processing, with Batch scripts", "doc.8": "less manual work · 2× customers in peak season", "doc.9": "Insured", "doc.10": "Legal department system (legacy Java EJB)", "doc.11": "In charge", "doc.12": "B. P. Dutra · Full stack developer, intern", "doc.13": "Term", "doc.14": "Jun 2026 – present", "doc.15": "Coverage", "doc.16": "Java EJB → Spring Boot + Angular, micro-frontends, production SQL", "doc.17": "Deductible", "doc.18": "Data integrity between the legacy and the new system", "doc.19": "General terms", "doc.20": "Crew member", "doc.21": "B. P. Dutra · Technical assistant, apprentice", "doc.22": "Boarded", "doc.23": "Sep 2024", "doc.24": "Disembarked", "doc.25": "Mar 2026", "doc.26": "Declared cargo", "doc.27": "Description", "doc.28": "Qty.", "doc.29": "Technical and operational support for the fleet", "doc.30": "11 ships", "doc.31": "Batch scripts for fleet file processing, eliminating recurring failures", "doc.32": "hours → 30 min", "doc.33": "Daily SQL queries for analysis, fixing inconsistencies and data integrity", "doc.34": "daily", "doc.35": "Functional testing of critical internal apps before production", "doc.36": "3 apps", "doc.37": "Remote support to vessels (RDC Manager) and maintenance plans (AMOS)", "doc.38": "Client", "doc.39": "Party rental business that kept orders on paper", "doc.40": "Supplier", "doc.41": "B. P. Dutra · Back-end developer", "doc.42": "Timeline", "doc.43": "Sep – Nov 2025", "doc.44": "Items", "doc.45": "Item", "doc.46": "Web system from scratch", "doc.47": "Python back end (standard library HTTP)", "doc.48": "Database modeled from scratch", "doc.49": "WhatsApp integration to confirm orders", "doc.50": "Total", "doc.51": "−80% manual work · 2× customers in peak season", "doc.52": "In force", "doc.53": "Disembarked", "doc.54": "Delivered", "doc.cl0": "Legal department system modernization: migrating legacy Java EJB modules to Spring Boot and Angular, focused on maintainability and data integrity.", "doc.cl1": "Legacy refactoring with OOP, Design Patterns and DRY, using abstract classes and reusable components that cut duplication.", "doc.cl2": "Decoupling modules from the main application into micro-frontends, so each module can evolve independently.", "doc.cl3": "Features and fixes in Spring Boot and Angular, keeping data consistent between the legacy and the new system.", "doc.cl4": "Validating requirements directly with the legal Product Owners and building test scenarios with QAs and devs.", "doc.cl5": "Complex SQL queries for critical reports, following the approval flow that protects database security and performance.", "edu.h": "Education &amp; certificates", "edu.ads": "<strong>Systems Analysis and Development</strong> · Estácio · Jul 2024 – Jun 2027", "edu.gh": "GitHub Certification track", "edu.sec": "Software protection and AI security", "edu.xl": "Excelera · Excel and Data Analysis", "legacy.h": "From <em>legacy</em><br />to modern", "legacy.note": "Drag to<br />migrate the code.", "legacy.after": "After · Spring Boot", "legacy.before": "Before · Java EJB", "legacy.cap": "Illustrative example written for this portfolio, not client code. It shows the kind of migration I do: an EJB bean with a string query becomes a Spring service with a typed repository and a DTO.", "contact.h": "Let's <em>talk</em>.", "contact.k": "Send a telegram. It lands in my inbox.", "tg.title": "Telegram", "tg.office": "Portfolio post office · Rio", "tg.from": "From", "tg.to": "To", "tg.text": "Message", "tg.preview": "How it will arrive", "tg.send": "Send <span aria-hidden=\"true\">→</span>", "tg.sent": "Sent", "tg.ph.from": "your name", "tg.ph.text": "Hi Bernardo. I saw your logbook.", "foot.hint": "press <kbd>/</kbd> to open the terminal", "contact.k2": "Pick a channel. Or press <kbd>/</kbd> anywhere on the site.", "contact.copy": "[ copy ]", "contact.open": "[ open ]", "contact.download": "[ download ]", "contact.more": "open the full terminal <kbd>/</kbd>", "fab.label": "terminal", "fab.tip": "Tip: press <kbd>/</kbd> (or tap the button) and browse the site like a terminal."};
   var els = document.querySelectorAll('[data-i18n]');
   var phs = document.querySelectorAll('[data-i18n-ph]');
   var PT = {}, PTPH = {};
@@ -886,4 +914,61 @@
   try { saved = localStorage.getItem('bpd-lang'); } catch (e) {}
   var start = saved || (/^pt/i.test(navigator.language || 'pt') ? 'pt' : 'en');
   if (start === 'en') apply('en');
+})();
+
+/* ================================================================
+   CONTATO EM TERMINAL — digita "contato --listar" quando aparece,
+   revela os canais um a um e copia o e-mail no clique.
+   Dica do atalho "/" aparece uma vez, depois que a pessoa rola.
+   ================================================================ */
+(function () {
+  var box = document.getElementById('contactTerm');
+  if (box) {
+    var typed = box.querySelector('.cterm-typed'), full = typed.getAttribute('data-text');
+    var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (!reduce) {
+      typed.textContent = '';
+      var io = new IntersectionObserver(function (es) {
+        if (!es[0].isIntersecting) return;
+        io.disconnect();
+        var i = 0;
+        (function step() {
+          typed.textContent = full.slice(0, ++i);
+          if (i < full.length) setTimeout(step, 55 + Math.random() * 60);
+          else setTimeout(function () { box.classList.add('ready'); }, 250);
+        })();
+      }, { threshold: 0.5 });
+      io.observe(box);
+    } else box.classList.add('ready');
+
+    box.querySelectorAll('[data-copy]').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var en = document.documentElement.lang === 'en';
+        var done = function () {
+          btn.textContent = en ? '[ copied ✓ ]' : '[ copiado ✓ ]';
+          setTimeout(function () { btn.textContent = en ? '[ copy ]' : '[ copiar ]'; }, 1800);
+        };
+        if (navigator.clipboard) navigator.clipboard.writeText(btn.getAttribute('data-copy')).then(done, done); else done();
+      });
+    });
+  }
+
+  var tip = document.getElementById('termTip');
+  if (tip) {
+    var seen = false;
+    try { seen = !!localStorage.getItem('bpd-tip'); } catch (e) {}
+    if (!seen) {
+      var shown = false;
+      window.addEventListener('scroll', function onS() {
+        if (shown || window.scrollY < window.innerHeight * 0.8) return;
+        shown = true; window.removeEventListener('scroll', onS);
+        tip.hidden = false;
+        setTimeout(function () { tip.hidden = true; }, 9000);
+      }, { passive: true });
+    }
+    tip.querySelector('.term-tip-x').addEventListener('click', function () {
+      tip.hidden = true;
+      try { localStorage.setItem('bpd-tip', '1'); } catch (e) {}
+    });
+  }
 })();
